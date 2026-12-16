@@ -35,7 +35,7 @@ window.PROJECTS = [
     ]
   },
   {
-    id: "hidroelectrica", name: "Hidroelectrica", emoji: "⚡", accent: "#ffb347", repo: "RazvanR1/Hidroelectrica", version: "0.1.2", ro: true,
+    id: "hidroelectrica", name: "Hidroelectrica", icon: "brand/hidro.svg", accent: "#ffb347", repo: "RazvanR1/Hidroelectrica", version: "0.1.2", ro: true,
     kind: { en: "Home Assistant integration", ro: "Integrare Home Assistant" },
     tag: { en: "Electricity bills and meter readings.", ro: "Facturi și index la curent." },
     desc: { en: "Balance, due date, invoices, payments and consumption from your iHidro account. Send the meter reading straight from Home Assistant, with checks so a wrong number never goes out. Monthly consumption goes into the Energy dashboard.",
@@ -53,7 +53,7 @@ window.PROJECTS = [
     ]
   },
   {
-    id: "digi", name: "Digi România", emoji: "📡", accent: "#3b9fe8", repo: "RazvanR1/ha-digi-romania", ro: true,
+    id: "digi", name: "Digi România", icon: "brand/digi.svg", accent: "#3b9fe8", repo: "RazvanR1/ha-digi-romania", ro: true,
     kind: { en: "Home Assistant integration", ro: "Integrare Home Assistant" },
     tag: { en: "Your Digi bills, always in sight.", ro: "Facturile Digi, mereu la vedere." },
     desc: { en: "Amount due, unpaid and overdue invoices, days until the due date and active services, read from your digi.ro account every few hours.",
@@ -71,7 +71,7 @@ window.PROJECTS = [
     ]
   },
   {
-    id: "anm", name: "ANM Avertizări", emoji: "⚠️", accent: "#eab308", repo: "RazvanR1/ANM-Avertizari", ro: true,
+    id: "anm", name: "ANM Avertizări", icon: "brand/anm.svg", accent: "#eab308", repo: "RazvanR1/ANM-Avertizari", ro: true,
     kind: { en: "Home Assistant integration", ro: "Integrare Home Assistant" },
     tag: { en: "Official weather warnings, for your house.", ro: "Avertizări meteo oficiale, pentru casa ta." },
     desc: { en: "ANM warnings for your county and your exact location, including short-term nowcasting refreshed every 2 minutes. Mountain-only warnings no longer alarm someone in the plain. No account, no API key.",
