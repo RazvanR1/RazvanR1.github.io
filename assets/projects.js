@@ -71,7 +71,7 @@ window.PROJECTS = [
     ]
   },
   {
-    id: "myline", name: "E.ON Myline", icon: "brand/myline.svg", accent: "#f43f5e", repo: "RazvanR1/Eon-MyLine", version: "0.1.4", ro: true,
+    id: "myline", name: "E.ON Myline", icon: "brand/myline.png", accent: "#f43f5e", repo: "RazvanR1/Eon-MyLine", version: "0.1.4", ro: true,
     kind: { en: "Home Assistant integration", ro: "Integrare Home Assistant" },
     tag: { en: "Gas and power from your Myline account.", ro: "Gaz și curent din contul Myline." },
     desc: { en: "Meter index, invoices, payments, consumption and your consumption agreement from your E.ON Myline account, for every contract. Send the meter reading from Home Assistant. Unofficial, not affiliated with E.ON.",
