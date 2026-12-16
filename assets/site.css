@@ -56,6 +56,7 @@ html[data-lang="en"] [lang="ro"], html[data-lang="ro"] [lang="en"] { display: no
 .spot .tag { position: absolute; }
 .spot.up .tag { bottom: 16px; left: 0; transform: translateX(-50%); }
 .spot.left .tag { right: 18px; top: 0; transform: translateY(-50%); }
+.spot.right .tag { left: 18px; top: 0; transform: translateY(-50%); }
 .spot .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent); flex: none; }
 .spot .dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--accent); animation: ping 2.2s ease-out infinite; }
 @keyframes ping { from { transform: scale(.6); opacity: .9; } to { transform: scale(2.2); opacity: 0; } }
@@ -65,6 +66,7 @@ html[data-lang="en"] [lang="ro"], html[data-lang="ro"] [lang="en"] { display: no
 .spot:hover .tag, .spot.on .tag { border-color: var(--accent); background: rgba(22,22,28,.95); }
 .spot.up:hover .tag, .spot.up.on .tag { transform: translate(-50%, -3px); }
 .spot.left:hover .tag, .spot.left.on .tag { transform: translate(-3px, -50%); }
+.spot.right:hover .tag, .spot.right.on .tag { transform: translate(3px, -50%); }
 
 /* sections */
 .block { padding: 88px 0 0; }
@@ -73,7 +75,7 @@ html[data-lang="en"] [lang="ro"], html[data-lang="ro"] [lang="en"] { display: no
 .sechead p { color: var(--muted); max-width: 440px; margin: 0; font-size: 16px; }
 
 /* the same compact card for every project */
-.cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 36px; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 36px; }
 .card { --accent: #fff; position: relative; display: flex; flex-direction: column; padding: 20px; border-radius: 20px; text-decoration: none; overflow: hidden;
   background: #121215; border: 1px solid var(--line); transition: transform .25s, border-color .25s, background .25s; }
 .card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
@@ -149,7 +151,7 @@ dialog .x:focus:not(:focus-visible) { outline: none; }
 .pill-warn { background: rgba(234,179,8,.18); color: #fde047; letter-spacing: .04em; }
 .eg { font-size: 13px; color: #6b6b73; text-align: center; margin-top: 10px; }
 
-@media (max-width: 1080px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1080px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 860px) {
   .nav { display: none; }
   .bar-pill { gap: 16px; }

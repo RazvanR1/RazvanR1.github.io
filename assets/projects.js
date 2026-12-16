@@ -53,6 +53,24 @@ window.PROJECTS = [
     ]
   },
   {
+    id: "myline", name: "E.ON Myline", icon: "brand/myline.svg", accent: "#f43f5e", repo: "RazvanR1/Eon-MyLine", version: "0.1.4", ro: true,
+    kind: { en: "Home Assistant integration", ro: "Integrare Home Assistant" },
+    tag: { en: "Gas and power from your Myline account.", ro: "Gaz și curent din contul Myline." },
+    desc: { en: "Meter index, invoices, payments, consumption and your consumption agreement from your E.ON Myline account, for every contract. Send the meter reading from Home Assistant. Unofficial, not affiliated with E.ON.",
+            ro: "Indexul contorului, facturile, plățile, consumul și convenția de consum din contul E.ON Myline, pentru fiecare contract. Trimiți autocitirea direct din Home Assistant. Neoficial, nu e afiliat cu E.ON." },
+    chips: [["Self meter reading", "Autocitire"], ["Several contracts", "Mai multe contracte"], ["Consumption agreement", "Convenție de consum"]],
+    example: [
+      [["Amount due", "De plată"], "238,10 RON"],
+      [["Due in", "Zile până la scadență"], ["9 days", "9 zile"]],
+      [["Self reading", "Perioadă de autocitire"], ["open", "deschisă"], "on"],
+      [["Consumption last month", "Consum ultima lună"], "412 kWh"]
+    ],
+    links: [
+      [{ en: "Open in Marketplace", ro: "Deschide în Marketplace" }, "https://my.home-assistant.io/redirect/hacs_repository/?owner=RazvanR1&repository=Eon-MyLine&category=integration"],
+      [{ en: "GitHub", ro: "GitHub" }, "https://github.com/RazvanR1/Eon-MyLine"]
+    ]
+  },
+  {
     id: "digi", name: "Digi România", icon: "brand/digi.svg", accent: "#3b9fe8", repo: "RazvanR1/ha-digi-romania", ro: true,
     kind: { en: "Home Assistant integration", ro: "Integrare Home Assistant" },
     tag: { en: "Your Digi bills, always in sight.", ro: "Facturile Digi, mereu la vedere." },
