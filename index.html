@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=9">
 <script>
   (function () {
     var q = new URLSearchParams(location.search).get("lang");
@@ -215,7 +215,6 @@
       <h2><span lang="en">The projects</span><span lang="ro">Proiectele</span></h2>
       <p><span lang="en">Same rules for all of them: free, open source, and nothing changes in your home without you.</span><span lang="ro">Aceleași reguli pentru toate: gratuite, open source și nimic nu se schimbă în casă fără tine.</span></p>
     </div>
-    <div class="totals" id="totals" hidden></div>
     <div class="cards" id="cards"></div>
     <p class="note" id="note" hidden><span lang="en">Active installs come from the official Home Assistant statistics, so only people who share them are counted. Updated every day.</span><span lang="ro">Instalările active vin din statisticile oficiale Home Assistant, deci sunt numărați doar cei care le trimit. Se actualizează zilnic.</span></p>
   </div>
@@ -258,7 +257,7 @@
   <div id="dlg-body"></div>
 </dialog>
 
-<script src="assets/projects.js?v=8"></script>
+<script src="assets/projects.js?v=9"></script>
 <script>
 {
   const root = document.documentElement;
@@ -287,14 +286,14 @@
       ${icon(p, "ci")}
       <span class="cn">${esc(p.name)}</span>
       <span class="ct">${L(p.tag)}</span>
-      <span class="cf"><span class="cs" data-stats="${p.id}"></span><span class="go" aria-hidden="true">→</span></span>
       <span class="cv">${ver(p)}</span>
+      <span class="cstats" data-stats="${p.id}"></span>
     </a>`).join("") + `
     <a class="card more" href="https://github.com/RazvanR1">
       <span class="ci plus">+</span>
       <span class="cn"><span lang="en">More on the way</span><span lang="ro">Urmează și altele</span></span>
       <span class="ct"><span lang="en">New projects show up here first. Follow on GitHub.</span><span lang="ro">Proiectele noi apar aici primele. Urmărește pe GitHub.</span></span>
-      <span class="cf"><span></span><span class="go" aria-hidden="true">→</span></span>
+      <span class="cstats soonst"><span lang="en">Follow on GitHub →</span><span lang="ro">Urmărește pe GitHub →</span></span>
     </a>`;
 
   document.getElementById("spots").innerHTML = P.filter(p => SPOT[p.id]).map(p => `
@@ -328,22 +327,17 @@
   };
   const LBL = { installs: ["active installs", "instalări active"], downloads: ["downloads", "descărcări"], stars: ["GitHub stars", "stele GitHub"] };
   const KEYS = ["installs", "downloads", "stars"];
+  const SHORT = { installs: ["installs", "instalări"], downloads: ["downloads", "descărcări"], stars: ["stars", "stele"] };
   const num = n => Number(n).toLocaleString(root.lang === "ro" ? "ro-RO" : "en-US");
   const smallStats = id => { const s = STATS[id]; if (!s) return "";
-    const items = KEYS.filter(k => s[k] > 0);
-    return items.length ? items.map(k => `<span class="sx" title="${LBL[k][root.lang === "ro" ? 1 : 0]}">${ICO[k]}${num(s[k])}</span>`).join("")
-      : `<span class="new"><span lang="en">New</span><span lang="ro">Nou</span></span>`; };
+    return KEYS.map(k => `<span class="sx${s[k] > 0 ? "" : " zero"}">${ICO[k]}<b>${s[k] > 0 ? num(s[k]) : "0"}</b><small>${L(SHORT[k])}</small></span>`).join(""); };
   const bigStats = id => { const s = STATS[id]; if (!s) return "";
     const items = KEYS.filter(k => s[k] > 0);
     return items.map(k => `<div class="bs">${ICO[k]}<b>${num(s[k])}</b><span>${L(LBL[k])}</span></div>`).join(""); };
   const drawStats = () => {
     document.querySelectorAll("[data-stats]").forEach(el => el.innerHTML = smallStats(el.dataset.stats));
     document.querySelectorAll("[data-dstats]").forEach(el => el.innerHTML = bigStats(el.dataset.dstats));
-    const t = {}; KEYS.forEach(k => t[k] = Object.values(STATS).reduce((a, s) => a + (s[k] || 0), 0));
-    const box = document.getElementById("totals");
-    box.innerHTML = KEYS.map(k => `<div class="tot">${ICO[k]}<b>${num(t[k])}</b><span>${L(LBL[k])}</span></div>`).join("") +
-      `<div class="tot"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z M8 9h8M8 13h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>${P.length}</b><span>${L(["projects", "proiecte"])}</span></div>`;
-    box.hidden = false; document.getElementById("note").hidden = false;
+    document.getElementById("note").hidden = false;
   };
   fetch("data/stats.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.projects) { STATS = j.projects; drawStats(); } }).catch(() => {});
   document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => Object.keys(STATS).length && drawStats()));
