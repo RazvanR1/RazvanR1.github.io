@@ -26,6 +26,10 @@ html[data-lang="en"] [lang="ro"], html[data-lang="ro"] [lang="en"] { display: no
 .lang button { font: 500 12px Geist, sans-serif; border: 0; background: none; color: var(--muted); padding: 6px 10px; border-radius: 99px; cursor: pointer; }
 .lang button[aria-pressed="true"] { background: rgba(255,255,255,.14); color: var(--fg); }
 
+.get { height: 36px; padding: 0 15px 0 13px; display: inline-flex; align-items: center; gap: 7px; border-radius: 99px; background: var(--fg); color: #09090b; font-size: 14px; font-weight: 500; text-decoration: none; transition: opacity .2s; white-space: nowrap; }
+.get:hover { opacity: .85; }
+.get svg { width: 15px; height: 15px; fill: #e11d48; }
+
 /* hero */
 .hero { position: relative; padding: 150px 0 24px; text-align: center; overflow: hidden; }
 .hero > .wrap { position: relative; }
@@ -154,7 +158,7 @@ dialog .x:focus:not(:focus-visible) { outline: none; }
 @media (max-width: 1080px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 860px) {
   .nav { display: none; }
-  .bar-pill { gap: 16px; }
+  .bar-pill { gap: 10px; padding-left: 14px; }
   .hero { padding-top: 120px; }
   .stage { border-radius: 20px; margin-top: 36px; }
   .spot .tag { display: none; }
