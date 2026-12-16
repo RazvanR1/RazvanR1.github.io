@@ -1,0 +1,33 @@
+name: Stats
+
+# Every day: installs, downloads and stars for each project, saved to data/stats.json for the page.
+
+on:
+  schedule:
+    - cron: "41 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stats
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect
+        run: python3 .github/scripts/stats.py
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/stats.json
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "stats $(date -u +%F)"
+          git push

@@ -1,0 +1,79 @@
+"""Daily numbers for the main page: installs, downloads and stars for every project.
+
+- installs: official Home Assistant analytics (analytics.home-assistant.io), only from
+  people who share analytics, so the real number is higher;
+- downloads: sum of the download counts of every release asset on GitHub;
+- stars: GitHub stars.
+Writes data/stats.json, which the page reads.
+"""
+import json
+import os
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+# project id on the page -> GitHub repo, and where its installs are counted
+PROJECTS = {
+    "vatra": ("RazvanR1/Vatra", "addon", "_ha_home_brain"),
+    "heatwise": ("RazvanR1/HeatWise", "integration", "heatwise"),
+    "hidroelectrica": ("RazvanR1/Hidroelectrica", "integration", "hidroelectrica_ro"),
+    "electrica": ("RazvanR1/MyElectrica", "integration", "myelectrica_ro"),
+    "myline": ("RazvanR1/Eon-MyLine", "integration", "myline"),
+    "digi": ("RazvanR1/ha-digi-romania", "integration", "digi_romania"),
+    "anm": ("RazvanR1/ANM-Avertizari", "integration", "anm_avertizari"),
+}
+OUT = Path(__file__).resolve().parents[2] / "data" / "stats.json"
+TOKEN = os.environ.get("GH_TOKEN")
+
+
+def get(url, github=False):
+    headers = {"User-Agent": "hearthub-stats", "Accept": "application/json"}
+    if github and TOKEN:
+        headers["Authorization"] = f"Bearer {TOKEN}"
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=90) as r:
+        return json.load(r)
+
+
+def safe(fn, default):
+    try:
+        return fn()
+    except Exception as e:  # one source down must not wipe the others
+        print("warning:", e)
+        return default
+
+
+def downloads(repo):
+    total, page = 0, 1
+    while True:
+        rel = get(f"https://api.github.com/repos/{repo}/releases?per_page=100&page={page}", github=True)
+        total += sum(a.get("download_count", 0) for r in rel for a in r.get("assets", []))
+        if len(rel) < 100:
+            return total
+        page += 1
+
+
+def main():
+    old = json.loads(OUT.read_text()) if OUT.exists() else {"projects": {}}
+    addons = safe(lambda: get("https://analytics.home-assistant.io/addons.json"), None)
+    customs = safe(lambda: get("https://analytics.home-assistant.io/custom_integrations.json"), None)
+    out = {"date": datetime.now(timezone.utc).date().isoformat(), "projects": {}}
+    for pid, (repo, kind, key) in PROJECTS.items():
+        prev = old.get("projects", {}).get(pid, {})
+        installs = prev.get("installs")
+        if kind == "addon" and addons is not None:
+            installs = sum(int(v.get("total", 0)) for k, v in addons.items() if k.endswith(key))
+        elif kind == "integration" and customs is not None:
+            installs = int((customs.get(key) or {}).get("total", 0))
+        info = safe(lambda: get(f"https://api.github.com/repos/{repo}", github=True), {})
+        out["projects"][pid] = {
+            "installs": installs,
+            "downloads": safe(lambda: downloads(repo), prev.get("downloads")),
+            "stars": info.get("stargazers_count", prev.get("stars")),
+        }
+        print(pid, out["projects"][pid])
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(out, indent=1) + "\n")
+
+
+if __name__ == "__main__":
+    main()
