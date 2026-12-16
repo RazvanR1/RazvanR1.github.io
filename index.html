@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hearthub – open-source projects for Home Assistant</title>
-<meta name="description" content="Vatra, HeatWise, Hidroelectrica, E.ON Myline, Digi România and ANM Avertizări: free, open-source projects that make a Home Assistant home smarter.">
+<meta name="description" content="Vatra, HeatWise, Hidroelectrica, MyElectrica, E.ON Myline, Digi România and ANM Avertizări: free, open-source projects that make a Home Assistant home smarter.">
 <meta property="og:title" content="Hearthub – open-source projects for Home Assistant">
 <meta property="og:description" content="One home, every project: Vatra, HeatWise, Hidroelectrica, Digi România and ANM Avertizări. Free and open source.">
 <meta property="og:image" content="https://razvanr1.github.io/Vatra/screenshots/home.png">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=7">
+<link rel="stylesheet" href="assets/site.css?v=8">
 <script>
   (function () {
     var q = new URLSearchParams(location.search).get("lang");
@@ -117,6 +117,16 @@
           <path d="M364 404 L354 420 H362 L357 432 L370 414 H362 L368 404 Z" fill="#f58a1f"/>
         </g>
 
+        <!-- MyElectrica: transformer on the pole -->
+        <g class="el" data-p="electrica">
+          <path d="M126 262 V298" stroke="#6b7385" stroke-width="2.5"/>
+          <rect x="162" y="296" width="40" height="54" rx="9" fill="#9aa4b4"/>
+          <rect x="162" y="296" width="14" height="54" rx="7" fill="#b8c0cc"/>
+          <rect x="162" y="314" width="40" height="7" fill="#2dd4bf"/>
+          <rect x="174" y="288" width="5" height="10" rx="2" fill="#6b7385"/><rect x="186" y="288" width="5" height="10" rx="2" fill="#6b7385"/>
+          <path d="M160 312 H162 M160 334 H162" stroke="#3b2f26" stroke-width="4"/>
+        </g>
+
         <!-- house -->
         <rect x="380" y="300" width="480" height="262" fill="url(#wall)"/>
         <g clip-path="url(#room)">
@@ -205,8 +215,9 @@
       <h2><span lang="en">The projects</span><span lang="ro">Proiectele</span></h2>
       <p><span lang="en">Same rules for all of them: free, open source, and nothing changes in your home without you.</span><span lang="ro">Aceleași reguli pentru toate: gratuite, open source și nimic nu se schimbă în casă fără tine.</span></p>
     </div>
+    <div class="totals" id="totals" hidden></div>
     <div class="cards" id="cards"></div>
-    <p class="next"><span lang="en">More projects will appear here.</span><span lang="ro">Aici vor apărea și proiectele următoare.</span> <a href="https://github.com/RazvanR1"><span lang="en">Follow on GitHub</span><span lang="ro">Urmărește pe GitHub</span> →</a></p>
+    <p class="note" id="note" hidden><span lang="en">Active installs come from the official Home Assistant statistics, so only people who share them are counted. Updated every day.</span><span lang="ro">Instalările active vin din statisticile oficiale Home Assistant, deci sunt numărați doar cei care le trimit. Se actualizează zilnic.</span></p>
   </div>
 </section>
 
@@ -247,7 +258,7 @@
   <div id="dlg-body"></div>
 </dialog>
 
-<script src="assets/projects.js?v=7"></script>
+<script src="assets/projects.js?v=8"></script>
 <script>
 {
   const root = document.documentElement;
@@ -262,7 +273,7 @@
 
   const P = window.PROJECTS || [];
   // where each project sits on the drawing, in % of its width and height
-  const SPOT = { vatra: [40.8, 62, "up"], heatwise: [60, 50.5, "up"], hidroelectrica: [30.1, 59.5, "left"], digi: [65.2, 27.5, "up"], anm: [86.5, 17, "left"], myline: [74.8, 70.5, "right"] };
+  const SPOT = { vatra: [40.8, 62, "up"], heatwise: [60, 50.5, "up"], hidroelectrica: [30.1, 59.5, "left"], digi: [65.2, 27.5, "up"], anm: [86.5, 17, "left"], myline: [74.8, 70.5, "right"], electrica: [16.8, 47.5, "right"] };
   const versions = {};
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const L = x => { if (x == null) return ""; if (typeof x === "string") return esc(x);
@@ -276,8 +287,15 @@
       ${icon(p, "ci")}
       <span class="cn">${esc(p.name)}</span>
       <span class="ct">${L(p.tag)}</span>
-      <span class="cf">${ver(p)}<span class="go" aria-hidden="true">→</span></span>
-    </a>`).join("");
+      <span class="cf"><span class="cs" data-stats="${p.id}"></span><span class="go" aria-hidden="true">→</span></span>
+      <span class="cv">${ver(p)}</span>
+    </a>`).join("") + `
+    <a class="card more" href="https://github.com/RazvanR1">
+      <span class="ci plus">+</span>
+      <span class="cn"><span lang="en">More on the way</span><span lang="ro">Urmează și altele</span></span>
+      <span class="ct"><span lang="en">New projects show up here first. Follow on GitHub.</span><span lang="ro">Proiectele noi apar aici primele. Urmărește pe GitHub.</span></span>
+      <span class="cf"><span></span><span class="go" aria-hidden="true">→</span></span>
+    </a>`;
 
   document.getElementById("spots").innerHTML = P.filter(p => SPOT[p.id]).map(p => `
     <a class="spot ${SPOT[p.id][2]}" href="#${p.id}" data-id="${p.id}" style="left:${SPOT[p.id][0]}%;top:${SPOT[p.id][1]}%;--accent:${p.accent}">
@@ -300,6 +318,36 @@
     }).catch(() => {});
   });
 
+
+  // installs, downloads and stars, from data/stats.json (filled every day by a GitHub Action)
+  let STATS = {};
+  const ICO = {
+    installs: '<svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+    downloads: '<svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    stars: '<svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>'
+  };
+  const LBL = { installs: ["active installs", "instalări active"], downloads: ["downloads", "descărcări"], stars: ["GitHub stars", "stele GitHub"] };
+  const KEYS = ["installs", "downloads", "stars"];
+  const num = n => Number(n).toLocaleString(root.lang === "ro" ? "ro-RO" : "en-US");
+  const smallStats = id => { const s = STATS[id]; if (!s) return "";
+    const items = KEYS.filter(k => s[k] > 0);
+    return items.length ? items.map(k => `<span class="sx" title="${LBL[k][root.lang === "ro" ? 1 : 0]}">${ICO[k]}${num(s[k])}</span>`).join("")
+      : `<span class="new"><span lang="en">New</span><span lang="ro">Nou</span></span>`; };
+  const bigStats = id => { const s = STATS[id]; if (!s) return "";
+    const items = KEYS.filter(k => s[k] > 0);
+    return items.map(k => `<div class="bs">${ICO[k]}<b>${num(s[k])}</b><span>${L(LBL[k])}</span></div>`).join(""); };
+  const drawStats = () => {
+    document.querySelectorAll("[data-stats]").forEach(el => el.innerHTML = smallStats(el.dataset.stats));
+    document.querySelectorAll("[data-dstats]").forEach(el => el.innerHTML = bigStats(el.dataset.dstats));
+    const t = {}; KEYS.forEach(k => t[k] = Object.values(STATS).reduce((a, s) => a + (s[k] || 0), 0));
+    const box = document.getElementById("totals");
+    box.innerHTML = KEYS.map(k => `<div class="tot">${ICO[k]}<b>${num(t[k])}</b><span>${L(LBL[k])}</span></div>`).join("") +
+      `<div class="tot"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z M8 9h8M8 13h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>${P.length}</b><span>${L(["projects", "proiecte"])}</span></div>`;
+    box.hidden = false; document.getElementById("note").hidden = false;
+  };
+  fetch("data/stats.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.projects) { STATS = j.projects; drawStats(); } }).catch(() => {});
+  document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => Object.keys(STATS).length && drawStats()));
+
   const dlg = document.getElementById("dlg"), body = document.getElementById("dlg-body");
   const hacard = p => `<div class="hacard"><div class="hatitle">${icon(p, "hi")}${esc(p.name)}</div>${p.example.map(r =>
     `<div class="st"><span class="k">${L(r[0])}</span><span class="v">${r[2] ? `<b class="pill-${r[2]}">${L(r[1])}</b>` : L(r[1])}</span></div>`).join("")}</div>
@@ -314,6 +362,7 @@
         <p class="ddesc">${L(p.desc)}</p>
         <ul class="chips">${p.chips.map(c => `<li>${L(c)}</li>`).join("")}</ul>
         <div class="dlinks">${p.links.map((l, i) => `<a class="btn sm${i === 0 ? " dark" : ""}" href="${esc(l[1])}">${L(l[0])}</a>`).join("")}</div>
+        <div class="dstats" data-dstats="${p.id}">${bigStats(p.id)}</div>
         <div class="dmeta">${ver(p)}<span>MIT</span></div>
       </div>
       <div class="dmedia">${p.shot ? `<img src="${p.shot}" alt="">` : hacard(p)}</div>`;

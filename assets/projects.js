@@ -53,6 +53,24 @@ window.PROJECTS = [
     ]
   },
   {
+    id: "electrica", name: "MyElectrica", icon: "brand/electrica.svg", accent: "#2dd4bf", repo: "RazvanR1/MyElectrica", version: "0.1.0", ro: true,
+    kind: { en: "Home Assistant integration", ro: "Integrare Home Assistant" },
+    tag: { en: "Your Electrica account, in Home Assistant.", ro: "Contul Electrica, în Home Assistant." },
+    desc: { en: "Balance, invoices, due dates, payments and the meter index from myelectrica.ro, one device per consumption place. Send the meter reading from Home Assistant; the index works in the Energy dashboard. Unofficial, not affiliated with Electrica.",
+            ro: "Sold, facturi, scadențe, plăți și indexul contorului din myelectrica.ro, câte un dispozitiv pentru fiecare loc de consum. Trimiți autocitirea din Home Assistant, iar indexul merge în panoul Energie. Neoficial, nu e afiliat cu Electrica." },
+    chips: [["Self meter reading", "Autocitire"], ["Every consumption place", "Toate locurile de consum"], ["Energy dashboard", "Panoul Energie"]],
+    example: [
+      [["Amount due", "Sold de plată"], "96,40 RON"],
+      [["Due date", "Scadență"], ["Jan 5", "5 ian"]],
+      [["Self reading", "Perioadă autocitire"], ["open", "deschisă"], "on"],
+      [["Meter index", "Index contor"], "8 214 kWh"]
+    ],
+    links: [
+      [{ en: "Open in Marketplace", ro: "Deschide în Marketplace" }, "https://my.home-assistant.io/redirect/hacs_repository/?owner=RazvanR1&repository=MyElectrica&category=integration"],
+      [{ en: "GitHub", ro: "GitHub" }, "https://github.com/RazvanR1/MyElectrica"]
+    ]
+  },
+  {
     id: "myline", name: "E.ON Myline", icon: "brand/myline.svg", accent: "#f43f5e", repo: "RazvanR1/Eon-MyLine", version: "0.1.4", ro: true,
     kind: { en: "Home Assistant integration", ro: "Integrare Home Assistant" },
     tag: { en: "Gas and power from your Myline account.", ro: "Gaz și curent din contul Myline." },
