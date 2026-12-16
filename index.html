@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RazvanR1 – open-source projects for Home Assistant</title>
-<meta name="description" content="Vatra, HeatWise and what comes next: free, open-source, 100% local projects that make a Home Assistant home smarter.">
+<meta name="description" content="Vatra, HeatWise, Romanian integrations (Hidroelectrica, Digi, ANM warnings) and what comes next: free, open-source projects for Home Assistant.">
 <meta property="og:title" content="RazvanR1 – open-source projects for Home Assistant">
 <meta property="og:description" content="Vatra, HeatWise and what comes next: free, open-source, 100% local projects for Home Assistant.">
 <meta property="og:image" content="https://razvanr1.github.io/Vatra/screenshots/home.png">
@@ -34,6 +34,7 @@
     <a class="logo" href="#"><img src="brand/icon.svg" alt="">RazvanR1</a>
     <nav class="nav">
       <a href="#projects"><span lang="en">Projects</span><span lang="ro">Proiecte</span></a>
+      <a href="#ro"><span lang="en">Romania</span><span lang="ro">România</span></a>
       <a href="#why"><span lang="en">Principles</span><span lang="ro">Principii</span></a>
       <a href="https://github.com/RazvanR1">GitHub</a>
     </nav>
@@ -47,7 +48,7 @@
   <div class="wrap">
     <a class="pill" href="#projects"><span class="dot"></span><span lang="en">Open source · for Home Assistant</span><span lang="ro">Open source · pentru Home Assistant</span></a>
     <h1><span lang="en">A smarter home,<br>kept local.</span><span lang="ro">O casă mai deșteaptă,<br>care rămâne locală.</span></h1>
-    <p class="sub"><span lang="en">Free, open-source projects that help your home learn, heat and decide on its own. No cloud, no subscriptions.</span><span lang="ro">Proiecte gratuite și open source care ajută casa să învețe, să se încălzească și să decidă singură. Fără cloud, fără abonamente.</span></p>
+    <p class="sub"><span lang="en">Free, open-source projects that help your home learn, heat and decide on its own. No middleman servers, no subscriptions.</span><span lang="ro">Proiecte gratuite și open source care ajută casa să învețe, să se încălzească și să decidă singură. Fără servere intermediare, fără abonamente.</span></p>
     <div class="actions">
       <a class="btn dark" href="#projects"><span lang="en">See the projects</span><span lang="ro">Vezi proiectele</span></a>
       <a class="btn" href="https://github.com/RazvanR1">GitHub</a>
@@ -115,6 +116,55 @@
 
     </div>
 
+
+    <div class="kicker reveal" id="ro" style="margin-top:72px;scroll-margin-top:100px"><span lang="en">Integrations for Romania</span><span lang="ro">Integrări pentru România</span></div>
+    <h2 class="reveal"><span lang="en">Your Romanian accounts, in Home Assistant.</span><span lang="ro">Conturile tale din România, în Home Assistant.</span></h2>
+    <p class="lead reveal"><span lang="en">Bills, meter readings and official warnings, straight from the provider into your dashboard and automations.</span><span lang="ro">Facturi, indexuri și avertizări oficiale, direct de la furnizor în dashboard și în automatizări.</span></p>
+    <div class="minis">
+      <article class="mini hidro reveal" data-repo="RazvanR1/Hidroelectrica">
+        <div class="head">
+          <div class="mico">⚡</div>
+          <div><h3>Hidroelectrica</h3><div class="kind"><span lang="en">HACS integration</span><span lang="ro">Integrare HACS</span></div></div>
+          <span class="ver">v0.1.2</span>
+        </div>
+        <p class="tag"><span lang="en">Electricity bills and meter readings.</span><span lang="ro">Facturi și index la curent.</span></p>
+        <p class="desc"><span lang="en">Balance, due date, invoices, payments and consumption from your iHidro account, plus sending the meter reading from Home Assistant.</span><span lang="ro">Sold, scadență, facturi, plăți și consum din contul iHidro, plus trimiterea indexului (autocitire) direct din Home Assistant.</span></p>
+        <ul class="chips"><li><span lang="en">Self meter reading</span><span lang="ro">Autocitire</span></li><li><span lang="en">Energy dashboard</span><span lang="ro">Panoul Energie</span></li><li><span lang="en">Prosumers</span><span lang="ro">Prosumatori</span></li></ul>
+        <div class="links">
+          <a class="btn sm dark" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=RazvanR1&amp;repository=Hidroelectrica&amp;category=integration"><span lang="en">Add to HACS</span><span lang="ro">Adaugă în HACS</span></a>
+          <a class="btn sm" href="https://github.com/RazvanR1/Hidroelectrica">GitHub</a>
+        </div>
+      </article>
+      <article class="mini digi reveal" data-repo="RazvanR1/ha-digi-romania">
+        <div class="head">
+          <div class="mico">📡</div>
+          <div><h3>Digi România</h3><div class="kind"><span lang="en">HACS integration</span><span lang="ro">Integrare HACS</span></div></div>
+          <span class="ver"></span>
+        </div>
+        <p class="tag"><span lang="en">Your Digi bills, always in sight.</span><span lang="ro">Facturile Digi, mereu la vedere.</span></p>
+        <p class="desc"><span lang="en">Amount due, unpaid and overdue invoices, days until the due date and active services from your digi.ro account.</span><span lang="ro">Sold de plată, facturi neplătite sau restante, zile până la scadență și serviciile active din contul digi.ro.</span></p>
+        <ul class="chips"><li><span lang="en">Unpaid invoices</span><span lang="ro">Facturi neplătite</span></li><li><span lang="en">Due-date alerts</span><span lang="ro">Alerte la scadență</span></li><li><span lang="en">Active services</span><span lang="ro">Servicii active</span></li></ul>
+        <div class="links">
+          <a class="btn sm dark" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=RazvanR1&amp;repository=ha-digi-romania&amp;category=integration"><span lang="en">Add to HACS</span><span lang="ro">Adaugă în HACS</span></a>
+          <a class="btn sm" href="https://github.com/RazvanR1/ha-digi-romania">GitHub</a>
+        </div>
+      </article>
+      <article class="mini anm reveal" data-repo="RazvanR1/ANM-Avertizari">
+        <div class="head">
+          <div class="mico">⚠️</div>
+          <div><h3>ANM Avertizări</h3><div class="kind"><span lang="en">HACS integration</span><span lang="ro">Integrare HACS</span></div></div>
+          <span class="ver"></span>
+        </div>
+        <p class="tag"><span lang="en">Official weather warnings, for your house.</span><span lang="ro">Avertizări meteo oficiale, pentru casa ta.</span></p>
+        <p class="desc"><span lang="en">ANM warnings for your county and your exact location, including short-term nowcasting. No account, no API key.</span><span lang="ro">Avertizările ANM pentru județul și locația ta, inclusiv nowcasting pentru orele următoare. Fără cont, fără cheie API.</span></p>
+        <ul class="chips"><li><span lang="en">Nowcasting</span><span lang="ro">Nowcasting</span></li><li><span lang="en">Yellow / orange / red</span><span lang="ro">Galben / portocaliu / roșu</span></li><li><span lang="en">Mountain zones</span><span lang="ro">Zone de munte</span></li></ul>
+        <div class="links">
+          <a class="btn sm dark" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=RazvanR1&amp;repository=ANM-Avertizari&amp;category=integration"><span lang="en">Add to HACS</span><span lang="ro">Adaugă în HACS</span></a>
+          <a class="btn sm" href="https://github.com/RazvanR1/ANM-Avertizari">GitHub</a>
+        </div>
+      </article>
+    </div>
+
     <div class="soon reveal">
       <div class="plus">+</div>
       <div><strong><span lang="en">More on the way</span><span lang="ro">Urmează și altele</span></strong><span lang="en">New projects will show up here. Follow on GitHub to see them first.</span><span lang="ro">Proiectele noi vor apărea aici. Urmărește pe GitHub ca să le vezi primul.</span></div>
@@ -128,7 +178,7 @@
     <div class="kicker reveal"><span lang="en">Principles</span><span lang="ro">Principii</span></div>
     <h2 class="reveal"><span lang="en">Same rules for every project.</span><span lang="ro">Aceleași reguli pentru fiecare proiect.</span></h2>
     <div class="grid3">
-      <div class="reveal"><div class="ico">🏠</div><h3><span lang="en">100% local</span><span lang="ro">100% local</span></h3><p><span lang="en">Everything runs in your Home Assistant. Your data never leaves the house.</span><span lang="ro">Totul rulează în Home Assistant-ul tău. Datele nu pleacă din casă.</span></p></div>
+      <div class="reveal"><div class="ico">🏠</div><h3><span lang="en">Your data stays yours</span><span lang="ro">Datele rămân ale tale</span></h3><p><span lang="en">Everything runs in your Home Assistant. No middleman servers: integrations talk straight to the provider.</span><span lang="ro">Totul rulează în Home Assistant-ul tău. Fără servere intermediare: integrările vorbesc direct cu furnizorul.</span></p></div>
       <div class="reveal"><div class="ico">🔓</div><h3><span lang="en">Free and open source</span><span lang="ro">Gratuit și open source</span></h3><p><span lang="en">MIT licensed, no accounts, no subscriptions. Read the code, change it, share it.</span><span lang="ro">Licență MIT, fără conturi, fără abonamente. Citește codul, modifică-l, dă-l mai departe.</span></p></div>
       <div class="reveal"><div class="ico">🤝</div><h3><span lang="en">You stay in charge</span><span lang="ro">Tu decizi</span></h3><p><span lang="en">Nothing changes in your home without you seeing it first. In English and Romanian.</span><span lang="ro">Nimic nu se schimbă în casă fără să vezi întâi. În română și engleză.</span></p></div>
     </div>
@@ -155,6 +205,7 @@
     <nav>
       <a href="https://razvanr1.github.io/Vatra/">Vatra</a>
       <a href="https://razvanr1.github.io/HeatWise/">HeatWise</a>
+      <a href="#ro">Hidroelectrica · Digi · ANM</a>
       <a href="https://github.com/RazvanR1">GitHub</a>
     </nav>
   </div>
