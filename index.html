@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RazvanR1 – open-source projects for Home Assistant</title>
+<meta name="description" content="Vatra, HeatWise and what comes next: free, open-source, 100% local projects that make a Home Assistant home smarter.">
+<meta property="og:title" content="RazvanR1 – open-source projects for Home Assistant">
+<meta property="og:description" content="Vatra, HeatWise and what comes next: free, open-source, 100% local projects for Home Assistant.">
+<meta property="og:image" content="https://razvanr1.github.io/Vatra/screenshots/home.png">
+<meta property="og:url" content="https://razvanr1.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#09090b">
+<link rel="icon" href="brand/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get("lang");
+    var saved = null;
+    try { saved = localStorage.getItem("hub-lang"); } catch (e) {}
+    var lang = q || saved || ((navigator.language || "").indexOf("ro") === 0 ? "ro" : "en");
+    document.documentElement.dataset.lang = lang === "ro" ? "ro" : "en";
+    document.documentElement.lang = document.documentElement.dataset.lang;
+  })();
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="bar-pill">
+    <a class="logo" href="#"><img src="brand/icon.svg" alt="">RazvanR1</a>
+    <nav class="nav">
+      <a href="#projects"><span lang="en">Projects</span><span lang="ro">Proiecte</span></a>
+      <a href="#why"><span lang="en">Principles</span><span lang="ro">Principii</span></a>
+      <a href="https://github.com/RazvanR1">GitHub</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-set-lang="en">EN</button><button type="button" data-set-lang="ro">RO</button></div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <a class="pill" href="#projects"><span class="dot"></span><span lang="en">Open source · for Home Assistant</span><span lang="ro">Open source · pentru Home Assistant</span></a>
+    <h1><span lang="en">A smarter home,<br>kept local.</span><span lang="ro">O casă mai deșteaptă,<br>care rămâne locală.</span></h1>
+    <p class="sub"><span lang="en">Free, open-source projects that help your home learn, heat and decide on its own. No cloud, no subscriptions.</span><span lang="ro">Proiecte gratuite și open source care ajută casa să învețe, să se încălzească și să decidă singură. Fără cloud, fără abonamente.</span></p>
+    <div class="actions">
+      <a class="btn dark" href="#projects"><span lang="en">See the projects</span><span lang="ro">Vezi proiectele</span></a>
+      <a class="btn" href="https://github.com/RazvanR1">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="projects">
+  <div class="wrap">
+    <div class="kicker reveal"><span lang="en">Projects</span><span lang="ro">Proiecte</span></div>
+    <h2 class="reveal"><span lang="en">What's out there now.</span><span lang="ro">Ce există acum.</span></h2>
+
+    <div class="projects">
+
+      <!-- To add a new project: copy one <article class="project"> block below, change the name, texts, links,
+           icon (brand/...) and screenshot, and set data-repo to the GitHub repo so the version shows up by itself. -->
+
+      <article class="project vatra reveal" data-repo="RazvanR1/Vatra">
+        <div class="body">
+          <div class="head">
+            <img src="brand/vatra.svg" alt="">
+            <div><h3>Vatra</h3><div class="kind"><span lang="en">Home Assistant app</span><span lang="ro">Aplicație Home Assistant</span></div></div>
+            <span class="ver"></span>
+          </div>
+          <p class="tag"><span lang="en">The local brain for your home.</span><span lang="ro">Creierul local al casei tale.</span></p>
+          <p class="desc"><span lang="en">Learns what is normal for your house, turns habits into automations after you approve them, tells you when something is unusual and shows what every device really costs.</span><span lang="ro">Învață ce e normal în casa ta, transformă obiceiurile în automatizări după ce le aprobi, îți spune când ceva e neobișnuit și arată cât costă de fapt fiecare dispozitiv.</span></p>
+          <ul class="chips">
+            <li><span lang="en">Habits → automations</span><span lang="ro">Obiceiuri → automatizări</span></li>
+            <li><span lang="en">Unusual-activity alerts</span><span lang="ro">Alerte la neobișnuit</span></li>
+            <li><span lang="en">Real costs</span><span lang="ro">Costuri reale</span></li>
+            <li><span lang="en">Local AI</span><span lang="ro">AI local</span></li>
+          </ul>
+          <div class="links">
+            <a class="btn sm dark" href="https://razvanr1.github.io/Vatra/"><span lang="en">Website</span><span lang="ro">Site</span></a>
+            <a class="btn sm" href="https://razvanr1.github.io/Vatra/demo.html">Demo</a>
+            <a class="btn sm" href="https://github.com/RazvanR1/Vatra">GitHub</a>
+          </div>
+        </div>
+        <a class="shot" href="https://razvanr1.github.io/Vatra/" tabindex="-1" aria-hidden="true"><img src="https://razvanr1.github.io/Vatra/screenshots/home.png" alt="" loading="lazy"></a>
+      </article>
+
+      <article class="project heatwise reveal" data-repo="RazvanR1/HeatWise">
+        <div class="body">
+          <div class="head">
+            <img src="brand/heatwise.svg" alt="" style="background:#141418;padding:6px">
+            <div><h3>HeatWise</h3><div class="kind"><span lang="en">Home Assistant integration</span><span lang="ro">Integrare Home Assistant</span></div></div>
+            <span class="ver"></span>
+          </div>
+          <p class="tag"><span lang="en">Heats with whatever is cheaper right now.</span><span lang="ro">Încălzește cu ce e mai ieftin acum.</span></p>
+          <p class="desc"><span lang="en">Runs the boiler, radiator valves and air conditioners as one system. On a mild day the ACs heat and the boiler rests; when it gets cold, or gas is cheaper, the boiler takes over.</span><span lang="ro">Conduce centrala, capetele termostatice și aerele condiționate ca pe un singur sistem. Când e blând afară încălzesc aerele și centrala se odihnește; când se răcește sau gazul e mai ieftin, preia centrala.</span></p>
+          <ul class="chips">
+            <li><span lang="en">Hybrid heating</span><span lang="ro">Încălzire hibridă</span></li>
+            <li><span lang="en">Thermal model per room</span><span lang="ro">Model termic pe cameră</span></li>
+            <li><span lang="en">Any thermostat or AC</span><span lang="ro">Orice termostat sau AC</span></li>
+            <li>HACS</li>
+          </ul>
+          <div class="links">
+            <a class="btn sm dark" href="https://razvanr1.github.io/HeatWise/"><span lang="en">Website</span><span lang="ro">Site</span></a>
+            <a class="btn sm" href="https://razvanr1.github.io/HeatWise/demo.html">Demo</a>
+            <a class="btn sm" href="https://github.com/RazvanR1/HeatWise">GitHub</a>
+          </div>
+        </div>
+        <a class="shot" href="https://razvanr1.github.io/HeatWise/" tabindex="-1" aria-hidden="true"><img src="https://razvanr1.github.io/HeatWise/screenshots/panel.png" alt="" loading="lazy"></a>
+      </article>
+
+    </div>
+
+    <div class="soon reveal">
+      <div class="plus">+</div>
+      <div><strong><span lang="en">More on the way</span><span lang="ro">Urmează și altele</span></strong><span lang="en">New projects will show up here. Follow on GitHub to see them first.</span><span lang="ro">Proiectele noi vor apărea aici. Urmărește pe GitHub ca să le vezi primul.</span></div>
+      <a class="btn sm" href="https://github.com/RazvanR1" style="margin-left:auto"><span lang="en">Follow</span><span lang="ro">Urmărește</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="why">
+  <div class="wrap">
+    <div class="kicker reveal"><span lang="en">Principles</span><span lang="ro">Principii</span></div>
+    <h2 class="reveal"><span lang="en">Same rules for every project.</span><span lang="ro">Aceleași reguli pentru fiecare proiect.</span></h2>
+    <div class="grid3">
+      <div class="reveal"><div class="ico">🏠</div><h3><span lang="en">100% local</span><span lang="ro">100% local</span></h3><p><span lang="en">Everything runs in your Home Assistant. Your data never leaves the house.</span><span lang="ro">Totul rulează în Home Assistant-ul tău. Datele nu pleacă din casă.</span></p></div>
+      <div class="reveal"><div class="ico">🔓</div><h3><span lang="en">Free and open source</span><span lang="ro">Gratuit și open source</span></h3><p><span lang="en">MIT licensed, no accounts, no subscriptions. Read the code, change it, share it.</span><span lang="ro">Licență MIT, fără conturi, fără abonamente. Citește codul, modifică-l, dă-l mai departe.</span></p></div>
+      <div class="reveal"><div class="ico">🤝</div><h3><span lang="en">You stay in charge</span><span lang="ro">Tu decizi</span></h3><p><span lang="en">Nothing changes in your home without you seeing it first. In English and Romanian.</span><span lang="ro">Nimic nu se schimbă în casă fără să vezi întâi. În română și engleză.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2><span lang="en">Like what you see?</span><span lang="ro">Îți place?</span></h2>
+      <p><span lang="en">A star on GitHub or a coffee helps keep these projects free and moving.</span><span lang="ro">O stea pe GitHub sau o cafea ajută ca proiectele să rămână gratuite și să meargă înainte.</span></p>
+      <div class="actions">
+        <a class="btn dark" href="https://buymeacoffee.com/razvanr1">☕ <span lang="en">Buy me a coffee</span><span lang="ro">Cumpără-mi o cafea</span></a>
+        <a class="btn" href="https://github.com/RazvanR1">⭐ <span lang="en">Star on GitHub</span><span lang="ro">Stea pe GitHub</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> RazvanR1</span>
+    <nav>
+      <a href="https://razvanr1.github.io/Vatra/">Vatra</a>
+      <a href="https://razvanr1.github.io/HeatWise/">HeatWise</a>
+      <a href="https://github.com/RazvanR1">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  function setLang(l) {
+    root.dataset.lang = l; root.lang = l;
+    try { localStorage.setItem("hub-lang", l); } catch (e) {}
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.setLang === l); });
+  }
+  document.querySelectorAll("[data-set-lang]").forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.setLang); }); });
+  setLang(root.dataset.lang);
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  var els = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: .12 });
+    els.forEach(function (el) { io.observe(el); });
+  } else { els.forEach(function (el) { el.classList.add("in"); }); }
+
+  document.querySelectorAll("[data-repo]").forEach(function (card) {
+    var out = card.querySelector(".ver");
+    fetch("https://api.github.com/repos/" + card.dataset.repo + "/releases/latest").then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j && j.tag_name && out) out.textContent = "v" + j.tag_name.replace(/^v/i, ""); }).catch(function () {});
+  });
+})();
+</script>
+</body>
+</html>
