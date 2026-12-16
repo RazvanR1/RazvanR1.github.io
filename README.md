@@ -4,4 +4,4 @@ Main page for RazvanR1's open-source Home Assistant projects: [Vatra](https://ra
 
 Live at **https://razvanr1.github.io/**
 
-To add a project, copy one `<article class="project">` block in `index.html` and change its texts, links, icon and screenshot.
+To add a project, add an entry to `assets/projects.js` (texts, links, icon and a screenshot or example card).

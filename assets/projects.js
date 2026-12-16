@@ -1,0 +1,91 @@
+/* The projects shown on the main page.
+   To add one: copy an entry, change the texts and links. Every text is { en, ro }.
+   - repo: GitHub repo; the version is read from its latest release (or put `version`).
+   - shot: a screenshot URL, or `example`: rows for the example Home Assistant card.
+   - links: buttons in the details window; the first one is the main (white) button. */
+window.PROJECTS = [
+  {
+    id: "vatra", name: "Vatra", icon: "brand/vatra.svg", accent: "#f26b2a", repo: "RazvanR1/Vatra",
+    kind: { en: "Home Assistant app", ro: "Aplicație Home Assistant" },
+    tag: { en: "The local brain for your home.", ro: "Creierul local al casei tale." },
+    desc: { en: "Learns what is normal for your house, turns habits into automations after you approve them, tells you when something is unusual and shows what every device really costs. Local AI agents look at the harder questions.",
+            ro: "Învață ce e normal în casa ta, transformă obiceiurile în automatizări după ce le aprobi, îți spune când ceva e neobișnuit și arată cât costă de fapt fiecare dispozitiv. Agenți AI locali se uită la întrebările mai grele." },
+    chips: [["Habits → automations", "Obiceiuri → automatizări"], ["Unusual-activity alerts", "Alerte la neobișnuit"], ["Real costs", "Costuri reale"], ["Local AI", "AI local"]],
+    shot: "https://razvanr1.github.io/Vatra/screenshots/home.png",
+    links: [
+      [{ en: "Website", ro: "Site" }, "https://razvanr1.github.io/Vatra/"],
+      [{ en: "Demo", ro: "Demo" }, "https://razvanr1.github.io/Vatra/demo.html"],
+      [{ en: "Add to Home Assistant", ro: "Adaugă în Home Assistant" }, "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FRazvanR1%2FVatra"],
+      [{ en: "GitHub", ro: "GitHub" }, "https://github.com/RazvanR1/Vatra"]
+    ]
+  },
+  {
+    id: "heatwise", name: "HeatWise", icon: "brand/heatwise.svg", iconBg: true, accent: "#3b9fe8", repo: "RazvanR1/HeatWise",
+    kind: { en: "Home Assistant integration", ro: "Integrare Home Assistant" },
+    tag: { en: "Heats with whatever is cheaper right now.", ro: "Încălzește cu ce e mai ieftin acum." },
+    desc: { en: "Runs the boiler, radiator valves and air conditioners as one system. On a mild day the ACs heat and the boiler rests; when it gets cold, or gas is cheaper, the boiler takes over. A thermal model per room keeps it warm on time.",
+            ro: "Conduce centrala, capetele termostatice și aerele condiționate ca pe un singur sistem. Când e blând afară încălzesc aerele și centrala se odihnește; când se răcește sau gazul e mai ieftin, preia centrala. Un model termic pe cameră face cald la timp." },
+    chips: [["Hybrid heating", "Încălzire hibridă"], ["Thermal model per room", "Model termic pe cameră"], ["Any thermostat or AC", "Orice termostat sau AC"], ["Marketplace", "Marketplace"]],
+    shot: "https://razvanr1.github.io/HeatWise/screenshots/panel.png",
+    links: [
+      [{ en: "Website", ro: "Site" }, "https://razvanr1.github.io/HeatWise/"],
+      [{ en: "Demo", ro: "Demo" }, "https://razvanr1.github.io/HeatWise/demo.html"],
+      [{ en: "Open in Marketplace", ro: "Deschide în Marketplace" }, "https://my.home-assistant.io/redirect/hacs_repository/?owner=RazvanR1&repository=HeatWise&category=integration"],
+      [{ en: "GitHub", ro: "GitHub" }, "https://github.com/RazvanR1/HeatWise"]
+    ]
+  },
+  {
+    id: "hidroelectrica", name: "Hidroelectrica", emoji: "⚡", accent: "#ffb347", repo: "RazvanR1/Hidroelectrica", version: "0.1.2", ro: true,
+    kind: { en: "Home Assistant integration", ro: "Integrare Home Assistant" },
+    tag: { en: "Electricity bills and meter readings.", ro: "Facturi și index la curent." },
+    desc: { en: "Balance, due date, invoices, payments and consumption from your iHidro account. Send the meter reading straight from Home Assistant, with checks so a wrong number never goes out. Monthly consumption goes into the Energy dashboard.",
+            ro: "Sold, scadență, facturi, plăți și consum din contul iHidro. Trimiți indexul direct din Home Assistant, cu verificări ca să nu plece un număr greșit. Consumul lunar intră în panoul Energie." },
+    chips: [["Self meter reading", "Autocitire"], ["Energy dashboard", "Panoul Energie"], ["Prosumers", "Prosumatori"]],
+    example: [
+      [["Amount due", "Sold de plată"], "142,35 RON"],
+      [["Due date", "Scadență"], ["Dec 28", "28 dec"]],
+      [["Self reading", "Autocitire"], ["open · 3 days left", "deschisă · 3 zile"], "on"],
+      [["Meter index", "Index contor"], "14 350 kWh"]
+    ],
+    links: [
+      [{ en: "Open in Marketplace", ro: "Deschide în Marketplace" }, "https://my.home-assistant.io/redirect/hacs_repository/?owner=RazvanR1&repository=Hidroelectrica&category=integration"],
+      [{ en: "GitHub", ro: "GitHub" }, "https://github.com/RazvanR1/Hidroelectrica"]
+    ]
+  },
+  {
+    id: "digi", name: "Digi România", emoji: "📡", accent: "#3b9fe8", repo: "RazvanR1/ha-digi-romania", ro: true,
+    kind: { en: "Home Assistant integration", ro: "Integrare Home Assistant" },
+    tag: { en: "Your Digi bills, always in sight.", ro: "Facturile Digi, mereu la vedere." },
+    desc: { en: "Amount due, unpaid and overdue invoices, days until the due date and active services, read from your digi.ro account every few hours.",
+            ro: "Sold de plată, facturi neplătite sau restante, zile până la scadență și serviciile active, citite din contul digi.ro la câteva ore." },
+    chips: [["Unpaid invoices", "Facturi neplătite"], ["Due-date alerts", "Alerte la scadență"], ["Active services", "Servicii active"]],
+    example: [
+      [["Amount due", "Sold de plată"], "0,00 RON"],
+      [["Unpaid invoices", "Facturi neplătite"], "0", "ok"],
+      [["Last invoice", "Ultima factură"], "61,90 RON"],
+      [["Active services", "Servicii active"], "3"]
+    ],
+    links: [
+      [{ en: "Open in Marketplace", ro: "Deschide în Marketplace" }, "https://my.home-assistant.io/redirect/hacs_repository/?owner=RazvanR1&repository=ha-digi-romania&category=integration"],
+      [{ en: "GitHub", ro: "GitHub" }, "https://github.com/RazvanR1/ha-digi-romania"]
+    ]
+  },
+  {
+    id: "anm", name: "ANM Avertizări", emoji: "⚠️", accent: "#eab308", repo: "RazvanR1/ANM-Avertizari", ro: true,
+    kind: { en: "Home Assistant integration", ro: "Integrare Home Assistant" },
+    tag: { en: "Official weather warnings, for your house.", ro: "Avertizări meteo oficiale, pentru casa ta." },
+    desc: { en: "ANM warnings for your county and your exact location, including short-term nowcasting refreshed every 2 minutes. Mountain-only warnings no longer alarm someone in the plain. No account, no API key.",
+            ro: "Avertizările ANM pentru județul și locația ta, inclusiv nowcasting verificat la 2 minute. O avertizare doar pentru munte nu mai alarmează pe cine stă la câmpie. Fără cont, fără cheie API." },
+    chips: [["Nowcasting", "Nowcasting"], ["Yellow / orange / red", "Galben / portocaliu / roșu"], ["Mountain zones", "Zone de munte"]],
+    example: [
+      [["Active code", "Cod activ"], ["YELLOW", "GALBEN"], "warn"],
+      [["Phenomenon", "Fenomen"], ["Strong wind", "Vânt puternic"]],
+      [["Interval", "Interval"], ["Dec 16, 10:00 – Dec 17, 08:00", "16 dec 10:00 – 17 dec 08:00"]],
+      [["Nowcasting", "Nowcasting"], ["none", "niciunul"]]
+    ],
+    links: [
+      [{ en: "Open in Marketplace", ro: "Deschide în Marketplace" }, "https://my.home-assistant.io/redirect/hacs_repository/?owner=RazvanR1&repository=ANM-Avertizari&category=integration"],
+      [{ en: "GitHub", ro: "GitHub" }, "https://github.com/RazvanR1/ANM-Avertizari"]
+    ]
+  }
+];
