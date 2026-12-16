@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=10">
+<link rel="stylesheet" href="assets/site.css?v=11">
 <script>
   (function () {
     var q = new URLSearchParams(location.search).get("lang");
@@ -46,13 +46,13 @@
 <section class="hero">
   <div class="glow" aria-hidden="true"></div>
   <div class="wrap">
-    <h1><span lang="en">One home.<br>Every project.</span><span lang="ro">O casă.<br>Toate proiectele.</span></h1>
+    <h1><span lang="en">One home. Every project.</span><span lang="ro">O casă. Toate proiectele.</span></h1>
     <p class="sub"><span lang="en">Free, open-source add-ons for Home Assistant, each looking after one part of the house. Tap any of them to see what it does.</span><span lang="ro">Extensii gratuite și open source pentru Home Assistant, fiecare având grijă de o parte a casei. Apasă pe oricare ca să vezi ce face.</span></p>
   </div>
 
   <div class="wrap">
     <div class="stage" id="stage">
-      <svg class="scene" viewBox="0 0 1200 620" role="img" aria-label="A house at night with each project in its place">
+      <svg class="scene" viewBox="0 55 1200 530" role="img" aria-label="A house at night with each project in its place">
         <defs>
           <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1526"/><stop offset="1" stop-color="#1a2438"/></linearGradient>
           <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2638"/><stop offset="1" stop-color="#151c2a"/></linearGradient>
@@ -257,7 +257,7 @@
   <div id="dlg-body"></div>
 </dialog>
 
-<script src="assets/projects.js?v=10"></script>
+<script src="assets/projects.js?v=11"></script>
 <script>
 {
   const root = document.documentElement;
@@ -272,7 +272,7 @@
 
   const P = window.PROJECTS || [];
   // where each project sits on the drawing, in % of its width and height
-  const SPOT = { vatra: [40.8, 62, "up"], heatwise: [60, 50.5, "up"], hidroelectrica: [30.1, 59.5, "left"], digi: [65.2, 27.5, "up"], anm: [86.5, 17, "left"], myline: [74.8, 70.5, "right"], electrica: [16.8, 47.5, "right"] };
+  const SPOT = { vatra: [40.8, 62, "up"], heatwise: [60, 50.5, "up"], hidroelectrica: [30.1, 59.5, "left"], digi: [65.2, 27.5, "left"], anm: [86.5, 17, "left"], myline: [74.8, 70.5, "right"], electrica: [16.8, 47.5, "right"] };
   const versions = {};
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const L = x => { if (x == null) return ""; if (typeof x === "string") return esc(x);
@@ -297,7 +297,7 @@
     </a>`;
 
   document.getElementById("spots").innerHTML = P.filter(p => SPOT[p.id]).map(p => `
-    <a class="spot ${SPOT[p.id][2]}" href="#${p.id}" data-id="${p.id}" style="left:${SPOT[p.id][0]}%;top:${SPOT[p.id][1]}%;--accent:${p.accent}">
+    <a class="spot ${SPOT[p.id][2]}" href="#${p.id}" data-id="${p.id}" style="left:${SPOT[p.id][0]}%;top:${((SPOT[p.id][1] * 6.2 - 55) / 5.3).toFixed(2)}%;--accent:${p.accent}">
       <span class="dot"></span><span class="tag"><img class="si" src="${p.icon}" alt="">${esc(p.name)}</span>
     </a>`).join("");
 
