@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=11">
+<link rel="stylesheet" href="assets/site.css?v=12">
 <script>
   (function () {
     var q = new URLSearchParams(location.search).get("lang");
@@ -257,7 +257,7 @@
   <div id="dlg-body"></div>
 </dialog>
 
-<script src="assets/projects.js?v=11"></script>
+<script src="assets/projects.js?v=12"></script>
 <script>
 {
   const root = document.documentElement;
@@ -308,14 +308,7 @@
     a.addEventListener("mouseleave", () => light(a.dataset.id, false));
   });
 
-  P.forEach(p => {
-    if (!p.repo) return;
-    fetch(`https://api.github.com/repos/${p.repo}/releases/latest`).then(r => r.ok ? r.json() : null).then(j => {
-      if (!j || !j.tag_name) return;
-      versions[p.id] = "v" + j.tag_name.replace(/^v/i, "");
-      document.querySelectorAll(`[data-ver="${p.id}"]`).forEach(el => el.textContent = versions[p.id]);
-    }).catch(() => {});
-  });
+
 
 
   // installs, downloads and stars, from data/stats.json (filled every day by a GitHub Action)
@@ -339,7 +332,12 @@
     document.querySelectorAll("[data-dstats]").forEach(el => el.innerHTML = bigStats(el.dataset.dstats));
     document.getElementById("note").hidden = false;
   };
-  fetch("data/stats.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.projects) { STATS = j.projects; drawStats(); } }).catch(() => {});
+  fetch("data/stats.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => { if (!j || !j.projects) return;
+    STATS = j.projects; drawStats();
+    // versions come with the stats (latest release, or the manifest when there is none)
+    Object.entries(STATS).forEach(([id, s]) => { if (!s.version) return; versions[id] = "v" + s.version;
+      document.querySelectorAll(`[data-ver="${id}"]`).forEach(el => el.textContent = versions[id]); });
+  }).catch(() => {});
   document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => Object.keys(STATS).length && drawStats()));
 
   const dlg = document.getElementById("dlg"), body = document.getElementById("dlg-body");

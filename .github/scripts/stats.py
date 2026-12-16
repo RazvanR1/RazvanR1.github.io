@@ -22,6 +22,8 @@ PROJECTS = {
     "digi": ("RazvanR1/ha-digi-romania", "integration", "digi_romania"),
     "anm": ("RazvanR1/ANM-Avertizari", "integration", "anm_avertizari"),
 }
+# where the version lives when a repo has no GitHub release yet
+VERSION_FILE = {"vatra": "ha_home_brain/config.yaml"}
 OUT = Path(__file__).resolve().parents[2] / "data" / "stats.json"
 TOKEN = os.environ.get("GH_TOKEN")
 
@@ -52,6 +54,23 @@ def downloads(repo):
         page += 1
 
 
+def version(pid, repo, key, kind):
+    """Latest release tag; without releases, the version in the manifest (or add-on config)."""
+    try:
+        tag = get(f"https://api.github.com/repos/{repo}/releases/latest", github=True).get("tag_name")
+        if tag:
+            return tag.lstrip("vV")
+    except Exception:
+        pass
+    path = VERSION_FILE.get(pid, f"custom_components/{key}/manifest.json")
+    raw = urllib.request.urlopen(f"https://raw.githubusercontent.com/{repo}/HEAD/{path}", timeout=60).read().decode()
+    if path.endswith(".json"):
+        return json.loads(raw).get("version")
+    for line in raw.splitlines():
+        if line.startswith("version:"):
+            return line.split(":", 1)[1].strip().strip("\"'")
+
+
 def main():
     old = json.loads(OUT.read_text()) if OUT.exists() else {"projects": {}}
     addons = safe(lambda: get("https://analytics.home-assistant.io/addons.json"), None)
@@ -69,6 +88,7 @@ def main():
             "installs": installs,
             "downloads": safe(lambda: downloads(repo), prev.get("downloads")),
             "stars": info.get("stargazers_count", prev.get("stars")),
+            "version": safe(lambda: version(pid, repo, key, kind), prev.get("version")),
         }
         print(pid, out["projects"][pid])
     OUT.parent.mkdir(parents=True, exist_ok=True)

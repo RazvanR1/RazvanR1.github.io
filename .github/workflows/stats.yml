@@ -1,10 +1,10 @@
 name: Stats
 
-# Every day: installs, downloads and stars for each project, saved to data/stats.json for the page.
+# Every 3 hours: installs, downloads and stars for each project, saved to data/stats.json for the page.
 
 on:
   schedule:
-    - cron: "41 5 * * *"
+    - cron: "41 */3 * * *"
   workflow_dispatch:
 
 permissions:
