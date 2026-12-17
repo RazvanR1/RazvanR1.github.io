@@ -89,6 +89,24 @@ window.PROJECTS = [
     ]
   },
   {
+    id: "orange", name: "My Orange", icon: "brand/orange.png", accent: "#ff7900", repo: "RazvanR1/Orange", version: "0.1.2", ro: true,
+    kind: { en: "Home Assistant integration", ro: "Integrare Home Assistant" },
+    tag: { en: "Your Orange subscription, at a glance.", ro: "Abonamentul Orange, dintr-o privire." },
+    desc: { en: "Amount due, last and next invoice, due date and Thank You points from your My Orange account, plus data, minutes and SMS left on every number. Read-only: it never pays or changes anything. Unofficial, not affiliated with Orange.",
+            ro: "Sold de plată, ultima și următoarea factură, scadența și punctele Thank You din contul My Orange, plus date, minute și SMS rămase pe fiecare număr. Doar citire: nu plătește și nu schimbă nimic. Neoficial, nu e afiliat cu Orange." },
+    chips: [["Data left", "Date rămase"], ["Every number", "Fiecare număr"], ["Thank You points", "Puncte Thank You"]],
+    example: [
+      [["Amount due", "Sold de plată"], "57,12 RON"],
+      [["Data left", "Date rămase"], "18,4 GB"],
+      [["Line status", "Stare linie"], ["active", "activă"], "ok"],
+      [["Thank You points", "Puncte Thank You"], "1 240"]
+    ],
+    links: [
+      [{ en: "Open in Marketplace", ro: "Deschide în Marketplace" }, "https://my.home-assistant.io/redirect/hacs_repository/?owner=RazvanR1&repository=Orange&category=integration"],
+      [{ en: "GitHub", ro: "GitHub" }, "https://github.com/RazvanR1/Orange"]
+    ]
+  },
+  {
     id: "digi", name: "Digi România", icon: "brand/digi.svg", accent: "#3b9fe8", repo: "RazvanR1/ha-digi-romania", ro: true,
     kind: { en: "Home Assistant integration", ro: "Integrare Home Assistant" },
     tag: { en: "Your Digi bills, always in sight.", ro: "Facturile Digi, mereu la vedere." },

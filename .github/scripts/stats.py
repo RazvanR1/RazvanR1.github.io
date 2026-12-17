@@ -19,6 +19,7 @@ PROJECTS = {
     "hidroelectrica": ("RazvanR1/Hidroelectrica", "integration", "hidroelectrica_ro"),
     "electrica": ("RazvanR1/MyElectrica", "integration", "myelectrica_ro"),
     "myline": ("RazvanR1/Eon-MyLine", "integration", "myline"),
+    "orange": ("RazvanR1/Orange", "integration", "myorange_ro"),
     "digi": ("RazvanR1/ha-digi-romania", "integration", "digi_romania"),
     "anm": ("RazvanR1/ANM-Avertizari", "integration", "anm_avertizari"),
 }
