@@ -2,7 +2,7 @@
  "date": "2026-12-18",
  "projects": {
   "vatra": {
-   "installs": 70,
+   "installs": 71,
    "downloads": 0,
    "stars": 41,
    "version": "2.13.0"
@@ -39,7 +39,7 @@
   },
   "digi": {
    "installs": 0,
-   "downloads": 39,
+   "downloads": 40,
    "stars": 0,
    "version": "0.2.4"
   },
