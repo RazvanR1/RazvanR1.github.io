@@ -1,5 +1,5 @@
 {
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "projects": {
   "vatra": {
    "installs": 74,
@@ -39,7 +39,7 @@
   },
   "digi": {
    "installs": 0,
-   "downloads": 47,
+   "downloads": 48,
    "stars": 0,
    "version": "0.2.4"
   },
