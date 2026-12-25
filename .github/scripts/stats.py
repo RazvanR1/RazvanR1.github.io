@@ -2,12 +2,16 @@
 
 - installs: official Home Assistant analytics (analytics.home-assistant.io), only from
   people who share analytics, so the real number is higher;
-- downloads: sum of the download counts of every release asset on GitHub;
+- downloads: sum of the download counts of every release asset on GitHub; for the Vatra add-on,
+  the downloads of its Docker images. Updates count too, so this is not the number of people;
+- null means "cannot be measured (yet)", which is not the same as 0: Home Assistant only counts
+  integrations from the HACS default list, and GitHub only counts files attached to a release;
 - stars: GitHub stars.
 Writes data/stats.json, which the page reads.
 """
 import json
 import os
+import re
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -23,6 +27,8 @@ PROJECTS = {
     "digi": ("RazvanR1/ha-digi-romania", "integration", "digi_romania"),
     "anm": ("RazvanR1/ANM-Avertizari", "integration", "anm_avertizari"),
 }
+# projects that are installed as Docker images: GitHub shows their downloads only on the package page
+IMAGES = {"vatra": ["RazvanR1/Vatra/pkgs/container/amd64-vatra", "RazvanR1/Vatra/pkgs/container/aarch64-vatra"]}
 # where the version lives when a repo has no GitHub release yet
 VERSION_FILE = {"vatra": "ha_home_brain/config.yaml"}
 OUT = Path(__file__).resolve().parents[2] / "data" / "stats.json"
@@ -46,13 +52,29 @@ def safe(fn, default):
 
 
 def downloads(repo):
-    total, page = 0, 1
+    """None when no release has a file attached: there is nothing GitHub could count."""
+    total, page, files = 0, 1, 0
     while True:
         rel = get(f"https://api.github.com/repos/{repo}/releases?per_page=100&page={page}", github=True)
-        total += sum(a.get("download_count", 0) for r in rel for a in r.get("assets", []))
+        assets = [a for r in rel for a in r.get("assets", [])]
+        files += len(assets)
+        total += sum(a.get("download_count", 0) for a in assets)
         if len(rel) < 100:
-            return total
+            return total if files else None
         page += 1
+
+
+def image_downloads(paths):
+    total = 0
+    for path in paths:
+        req = urllib.request.Request(f"https://github.com/{path}", headers={"User-Agent": "hearthub-stats"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            html = r.read().decode()
+        m = re.search(r'Total downloads</span>\s*<h3[^>]*title="([\d,]+)"', html)
+        if not m:
+            raise ValueError(f"no download count on {path}")
+        total += int(m.group(1).replace(",", ""))
+    return total
 
 
 def version(pid, repo, key, kind):
@@ -83,11 +105,11 @@ def main():
         if kind == "addon" and addons is not None:
             installs = sum(int(v.get("total", 0)) for k, v in addons.items() if k.endswith(key))
         elif kind == "integration" and customs is not None:
-            installs = int((customs.get(key) or {}).get("total", 0))
+            installs = int(customs[key].get("total", 0)) if key in customs else None
         info = safe(lambda: get(f"https://api.github.com/repos/{repo}", github=True), {})
         out["projects"][pid] = {
             "installs": installs,
-            "downloads": safe(lambda: downloads(repo), prev.get("downloads")),
+            "downloads": safe(lambda: image_downloads(IMAGES[pid]) if pid in IMAGES else downloads(repo), prev.get("downloads") or None),
             "stars": info.get("stargazers_count", prev.get("stars")),
             "version": safe(lambda: version(pid, repo, key, kind), prev.get("version")),
         }

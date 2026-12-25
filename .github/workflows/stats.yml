@@ -6,6 +6,9 @@ on:
   schedule:
     - cron: "41 */3 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/scripts/stats.py", ".github/workflows/stats.yml"]
 
 permissions:
   contents: write
@@ -30,4 +33,5 @@ jobs:
           git add data/stats.json
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "stats $(date -u +%F)"
+          git pull --rebase -q
           git push
