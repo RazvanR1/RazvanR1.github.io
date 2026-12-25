@@ -9,15 +9,15 @@
   },
   "heatwise": {
    "installs": 9,
-   "downloads": null,
+   "downloads": 0,
    "stars": 4,
-   "version": "1.9.0"
+   "version": "1.9.1"
   },
   "hidroelectrica": {
    "installs": null,
-   "downloads": null,
+   "downloads": 0,
    "stars": 0,
-   "version": "0.1.4"
+   "version": "0.1.5"
   },
   "electrica": {
    "installs": null,
@@ -27,15 +27,15 @@
   },
   "myline": {
    "installs": null,
-   "downloads": null,
+   "downloads": 0,
    "stars": 0,
-   "version": "0.1.7"
+   "version": "0.1.8"
   },
   "orange": {
    "installs": null,
-   "downloads": null,
+   "downloads": 0,
    "stars": 1,
-   "version": "0.1.3"
+   "version": "0.1.4"
   },
   "digi": {
    "installs": null,
