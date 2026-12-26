@@ -223,7 +223,7 @@
       <p><span lang="en">Same rules for all of them: free, open source, and nothing changes in your home without you.</span><span lang="ro">Aceleași reguli pentru toate: gratuite, open source și nimic nu se schimbă în casă fără tine.</span></p>
     </div>
     <div class="cards" id="cards"></div>
-    <p class="note" id="note" hidden><span lang="en">Active installs come from the official Home Assistant statistics, so only people who share them are counted. Downloads include updates. A dash (–) means it cannot be measured yet. Updated every day.</span><span lang="ro">Instalările active vin din statisticile oficiale Home Assistant, deci sunt numărați doar cei care le trimit. Descărcările includ și actualizările. O liniuță (–) înseamnă că încă nu se poate măsura. Se actualizează zilnic.</span></p>
+    <p class="note" id="note" hidden><span lang="en">Active installs come from the official Home Assistant statistics, so only people who share them are counted. Downloads include updates, so they are not a number of people; for Vatra they are Docker image downloads. * Counted since December 25, 2026. A dash (–) means it cannot be measured yet. Updated every day.</span><span lang="ro">Instalările active vin din statisticile oficiale Home Assistant, deci sunt numărați doar cei care le trimit. Descărcările includ și actualizările, deci nu arată numărul de oameni; la Vatra sunt descărcări ale imaginii Docker. * Numărate din 25 decembrie 2026. O liniuță (–) înseamnă că încă nu se poate măsura. Se actualizează zilnic.</span></p>
   </div>
 </section>
 
@@ -328,12 +328,21 @@
   const LBL = { installs: ["active installs", "instalări active"], downloads: ["downloads", "descărcări"], stars: ["GitHub stars", "stele GitHub"] };
   const KEYS = ["installs", "downloads", "stars"];
   const SHORT = { installs: ["installs", "instalări"], downloads: ["downloads", "descărcări"], stars: ["stars", "stele"] };
+  // Vatra is a Docker add-on: its downloads are image pulls, updates included
+  const DOCKER = { vatra: true };
+  // releases before this date had no file attached, so GitHub could not count their downloads
+  const SINCE = { heatwise: 1, hidroelectrica: 1, myline: 1, orange: 1, anm: 1 };
+  const SINCE_TXT = ["counted since Dec 25, 2026", "numărate din 25 dec. 2026"];
+  const lbl = (id, k, short) => k === "downloads" && DOCKER[id]
+    ? L(short ? ["Docker pulls", "descărcări Docker"] : ["Docker downloads, updates included", "descărcări Docker, cu tot cu actualizări"])
+    : L((short ? SHORT : LBL)[k]);
+  const since = (id, k) => k === "downloads" && SINCE[id] ? L(SINCE_TXT) : "";
   const num = n => Number(n).toLocaleString(root.lang === "ro" ? "ro-RO" : "en-US");
   const smallStats = id => { const s = STATS[id] || {}; if (!Object.keys(STATS).length) return "";
-    return KEYS.map(k => `<span class="sx${s[k] > 0 ? "" : " zero"}">${ICO[k]}<b>${s[k] == null ? "–" : num(s[k])}</b><small>${L(SHORT[k])}</small></span>`).join(""); };
+    return KEYS.map(k => `<span class="sx${s[k] > 0 ? "" : " zero"}">${ICO[k]}<b>${s[k] == null ? "–" : num(s[k])}</b><small>${lbl(id, k, true)}${since(id, k) ? "*" : ""}</small></span>`).join(""); };
   const bigStats = id => { const s = STATS[id] || {};
     const items = KEYS.filter(k => s[k] > 0);
-    return items.map(k => `<div class="bs">${ICO[k]}<b>${num(s[k])}</b><span>${L(LBL[k])}</span></div>`).join(""); };
+    return items.map(k => `<div class="bs">${ICO[k]}<b>${num(s[k])}</b><span>${lbl(id, k)}${since(id, k) ? `<br>${since(id, k)}` : ""}</span></div>`).join(""); };
   const drawStats = () => {
     document.querySelectorAll("[data-stats]").forEach(el => el.innerHTML = smallStats(el.dataset.stats));
     document.querySelectorAll("[data-dstats]").forEach(el => el.innerHTML = bigStats(el.dataset.dstats));
