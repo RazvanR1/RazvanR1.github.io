@@ -3,13 +3,13 @@
  "projects": {
   "vatra": {
    "installs": 74,
-   "downloads": 9036,
+   "downloads": 9041,
    "stars": 41,
    "version": "2.14.0"
   },
   "heatwise": {
    "installs": 9,
-   "downloads": 4,
+   "downloads": 9,
    "stars": 4,
    "version": "1.9.1"
   },
@@ -27,7 +27,7 @@
   },
   "myline": {
    "installs": null,
-   "downloads": 10,
+   "downloads": 11,
    "stars": 0,
    "version": "0.1.8"
   },
@@ -45,7 +45,7 @@
   },
   "anm": {
    "installs": null,
-   "downloads": 22,
+   "downloads": 24,
    "stars": 2,
    "version": "0.1.2"
   }
