@@ -1,15 +1,15 @@
 {
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "projects": {
   "vatra": {
    "installs": 74,
-   "downloads": 9041,
+   "downloads": 9046,
    "stars": 41,
    "version": "2.14.0"
   },
   "heatwise": {
    "installs": 9,
-   "downloads": 9,
+   "downloads": 14,
    "stars": 4,
    "version": "1.9.1"
   },
@@ -45,7 +45,7 @@
   },
   "anm": {
    "installs": null,
-   "downloads": 24,
+   "downloads": 25,
    "stars": 2,
    "version": "0.1.2"
   }
