@@ -3,19 +3,19 @@
  "projects": {
   "vatra": {
    "installs": 75,
-   "downloads": 9054,
+   "downloads": 9059,
    "stars": 41,
    "version": "2.14.0"
   },
   "heatwise": {
    "installs": 9,
-   "downloads": 20,
+   "downloads": 25,
    "stars": 4,
    "version": "1.9.1"
   },
   "hidroelectrica": {
    "installs": null,
-   "downloads": 20,
+   "downloads": 21,
    "stars": 0,
    "version": "0.1.6"
   },
@@ -27,19 +27,19 @@
   },
   "myline": {
    "installs": null,
-   "downloads": 15,
+   "downloads": 16,
    "stars": 0,
    "version": "0.1.8"
   },
   "orange": {
    "installs": null,
-   "downloads": 5,
+   "downloads": 6,
    "stars": 1,
    "version": "0.1.4"
   },
   "digi": {
    "installs": null,
-   "downloads": 72,
+   "downloads": 73,
    "stars": 0,
    "version": "0.2.5"
   },
