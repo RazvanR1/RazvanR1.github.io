@@ -3,19 +3,19 @@
  "projects": {
   "vatra": {
    "installs": 76,
-   "downloads": 9074,
+   "downloads": 9096,
    "stars": 41,
    "version": "2.14.0"
   },
   "heatwise": {
    "installs": 9,
-   "downloads": 33,
+   "downloads": 34,
    "stars": 4,
    "version": "1.9.1"
   },
   "hidroelectrica": {
    "installs": null,
-   "downloads": 25,
+   "downloads": 26,
    "stars": 0,
    "version": "0.1.6"
   },
@@ -45,7 +45,7 @@
   },
   "anm": {
    "installs": null,
-   "downloads": 39,
+   "downloads": 40,
    "stars": 2,
    "version": "0.1.2"
   }
