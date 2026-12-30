@@ -24,6 +24,7 @@ PROJECTS = {
     "electrica": ("RazvanR1/MyElectrica", "integration", "myelectrica_ro"),
     "myline": ("RazvanR1/Eon-MyLine", "integration", "myline"),
     "orange": ("RazvanR1/Orange", "integration", "myorange_ro"),
+    "vodafone": ("RazvanR1/Vodafone", "integration", "myvodafone_ro"),
     "digi": ("RazvanR1/ha-digi-romania", "integration", "digi_romania"),
     "anm": ("RazvanR1/ANM-Avertizari", "integration", "anm_avertizari"),
 }

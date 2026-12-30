@@ -258,3 +258,19 @@ dialog .x:focus:not(:focus-visible) { outline: none; }
 .stage { max-width: 960px; margin: 32px auto 0; border-radius: 24px; }
 .block { padding-top: 64px; }
 @media (max-width: 860px) { .hero { padding-top: 104px; } .stage { margin-top: 24px; } }
+
+/* tabs: Home Assistant integrations / Android apps */
+.tabs { display: inline-flex; gap: 4px; margin-top: 32px; padding: 4px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid var(--line); max-width: 100%; overflow-x: auto; }
+.tabs button { display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: none; color: var(--muted); font: 500 15px Geist, sans-serif; cursor: pointer; white-space: nowrap; transition: background .2s, color .2s; }
+.tabs button:hover { color: var(--fg); }
+.tabs button[aria-selected="true"] { background: rgba(255,255,255,.1); color: var(--fg); }
+.tabs img, .tabs svg { width: 18px; height: 18px; }
+.tabs svg { fill: #3ddc84; }
+.tabs b { font: 500 12px "Geist Mono", ui-monospace, monospace; padding: 1px 7px; border-radius: 99px; background: rgba(255,255,255,.08); color: var(--muted); }
+.tabs button[aria-selected="true"] b { color: var(--fg); }
+.tabs + .cards { margin-top: 20px; }
+.card[hidden] { display: none !important; }
+.note.off { display: none; }
+@media (max-width: 860px) { .tabs { display: flex; } .tabs button { flex: 1; justify-content: center; padding: 0 10px; font-size: 14px; } }
+.cstats[data-stats="vatra"] { flex-wrap: wrap; }
+@media (max-width: 520px) { .tabs button { height: auto; min-height: 48px; padding: 8px 10px; white-space: normal; line-height: 1.2; text-align: left; gap: 7px; } .tabs b { display: none; } }

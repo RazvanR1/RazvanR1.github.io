@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=14">
+<link rel="stylesheet" href="assets/site.css?v=15">
 <script>
   (function () {
     var q = new URLSearchParams(location.search).get("lang");
@@ -222,6 +222,10 @@
       <h2><span lang="en">The projects</span><span lang="ro">Proiectele</span></h2>
       <p><span lang="en">Same rules for all of them: free, open source, and nothing changes in your home without you.</span><span lang="ro">Aceleași reguli pentru toate: gratuite, open source și nimic nu se schimbă în casă fără tine.</span></p>
     </div>
+    <div class="tabs" role="tablist" aria-label="Project type">
+      <button type="button" role="tab" data-tab="ha" aria-selected="true"><img src="brand/icon.svg" alt=""><span lang="en">Home Assistant integrations</span><span lang="ro">Integrări Home Assistant</span><b data-count="ha"></b></button>
+      <button type="button" role="tab" data-tab="android" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9h10v8a1 1 0 0 1-1 1h-1v3h-2v-3h-2v3H9v-3H8a1 1 0 0 1-1-1zm-3 0h2v6H4zm14 0h2v6h-2zM7.6 8a4.5 4.5 0 0 1 8.8 0zM9.5 4.4 8.6 3l.6-.4 1 1.5m4.3-.1 1-1.5.6.4-.9 1.4M10 6.2a.6.6 0 1 0 0 .01m4 0a.6.6 0 1 0 0 .01"/></svg><span lang="en">Android apps</span><span lang="ro">Aplicații Android</span><b data-count="android"></b></button>
+    </div>
     <div class="cards" id="cards"></div>
     <p class="note" id="note" hidden><span lang="en">Active installs come from the official Home Assistant statistics, so only people who share them are counted. Downloads include updates, so they are not a number of people; for Vatra they are Docker image downloads. * Counted since December 25, 2026. A dash (–) means it cannot be measured yet. Updated every day.</span><span lang="ro">Instalările active vin din statisticile oficiale Home Assistant, deci sunt numărați doar cei care le trimit. Descărcările includ și actualizările, deci nu arată numărul de oameni; la Vatra sunt descărcări ale imaginii Docker. * Numărate din 25 decembrie 2026. O liniuță (–) înseamnă că încă nu se poate măsura. Se actualizează zilnic.</span></p>
   </div>
@@ -264,7 +268,7 @@
   <div id="dlg-body"></div>
 </dialog>
 
-<script src="assets/projects.js?v=14"></script>
+<script src="assets/projects.js?v=15"></script>
 <script>
 {
   const root = document.documentElement;
@@ -288,20 +292,30 @@
   const icon = (p, c) => `<img class="${c}${p.iconBg ? " ibg" : ""}" src="${p.icon}" alt="">`;
   const ver = p => `<span class="ver" data-ver="${p.id}">${esc(versions[p.id] || (p.version ? "v" + p.version : ""))}</span>`;
 
+  const catOf = p => p.cat || "ha";
+  document.querySelectorAll("[data-count]").forEach(b => b.textContent = P.filter(p => catOf(p) === b.dataset.count).length);
   document.getElementById("cards").innerHTML = P.map(p => `
-    <a class="card" href="#${p.id}" data-id="${p.id}" style="--accent:${p.accent}">
+    <a class="card" href="#${p.id}" data-id="${p.id}" data-cat="${catOf(p)}" style="--accent:${p.accent}">
       ${icon(p, "ci")}
       <span class="cn">${esc(p.name)}</span>
       <span class="ct">${L(p.tag)}</span>
       <span class="cv">${ver(p)}</span>
       <span class="cstats" data-stats="${p.id}"></span>
     </a>`).join("") + `
-    <a class="card more" href="https://github.com/RazvanR1">
+    <a class="card more" data-cat="all" href="https://github.com/RazvanR1">
       <span class="ci plus">+</span>
       <span class="cn"><span lang="en">More on the way</span><span lang="ro">Urmează și altele</span></span>
       <span class="ct"><span lang="en">New projects show up here first. Follow on GitHub.</span><span lang="ro">Proiectele noi apar aici primele. Urmărește pe GitHub.</span></span>
       <span class="cstats soonst"><span lang="en">Follow on GitHub →</span><span lang="ro">Urmărește pe GitHub →</span></span>
     </a>`;
+
+  const showTab = t => {
+    document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === t));
+    document.querySelectorAll("#cards .card").forEach(c => c.hidden = !(c.dataset.cat === t || c.dataset.cat === "all"));
+    document.getElementById("note").classList.toggle("off", t !== "ha");
+  };
+  document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+  showTab(/[?&]tab=android/.test(location.search) || P.some(p => p.cat === "android" && "#" + p.id === location.hash) ? "android" : "ha");
 
   document.getElementById("spots").innerHTML = P.filter(p => SPOT[p.id]).map(p => `
     <a class="spot ${SPOT[p.id][2]}" href="#${p.id}" data-id="${p.id}" style="left:${SPOT[p.id][0]}%;top:${((SPOT[p.id][1] * 6.2 - 55) / 5.3).toFixed(2)}%;--accent:${p.accent}">
@@ -338,7 +352,7 @@
     : L((short ? SHORT : LBL)[k]);
   const since = (id, k) => k === "downloads" && SINCE[id] ? L(SINCE_TXT) : "";
   const num = n => Number(n).toLocaleString(root.lang === "ro" ? "ro-RO" : "en-US");
-  const smallStats = id => { const s = STATS[id] || {}; if (!Object.keys(STATS).length) return "";
+  const smallStats = id => { const s = STATS[id] || {}; if (!Object.keys(STATS).length || P.some(p => p.id === id && p.cat === "android")) return "";
     return KEYS.map(k => `<span class="sx${s[k] > 0 ? "" : " zero"}">${ICO[k]}<b>${s[k] == null ? "–" : num(s[k])}</b><small>${lbl(id, k, true)}${since(id, k) ? "*" : ""}</small></span>`).join(""); };
   const bigStats = id => { const s = STATS[id] || {};
     const items = KEYS.filter(k => s[k] > 0);

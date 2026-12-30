@@ -107,6 +107,24 @@ window.PROJECTS = [
     ]
   },
   {
+    id: "vodafone", name: "MyVodafone", icon: "brand/vodafone.png", accent: "#e60000", repo: "RazvanR1/Vodafone", version: "0.2.1", ro: true,
+    kind: { en: "Home Assistant integration", ro: "Integrare Home Assistant" },
+    tag: { en: "Your Vodafone plan and bills.", ro: "Abonamentul și facturile Vodafone." },
+    desc: { en: "Your plan, remaining benefits and bills from your MyVodafone account, one device for every phone number or service. Unofficial, not affiliated with Vodafone.",
+            ro: "Abonamentul, beneficiile rămase și facturile din contul MyVodafone, câte un dispozitiv pentru fiecare număr sau serviciu. Neoficial, nu e afiliat cu Vodafone." },
+    chips: [["Remaining benefits", "Beneficii rămase"], ["Every number", "Fiecare număr"], ["Bills", "Facturi"]],
+    example: [
+      [["Plan", "Abonament"], "Red 13"],
+      [["Data left", "Date rămase"], "22,1 GB"],
+      [["Bill to pay", "Factură de plată"], ["no", "nu"], "ok"],
+      [["Minutes left", "Minute rămase"], ["unlimited", "nelimitat"]]
+    ],
+    links: [
+      [{ en: "Open in Marketplace", ro: "Deschide în Marketplace" }, "https://my.home-assistant.io/redirect/hacs_repository/?owner=RazvanR1&repository=Vodafone&category=integration"],
+      [{ en: "GitHub", ro: "GitHub" }, "https://github.com/RazvanR1/Vodafone"]
+    ]
+  },
+  {
     id: "digi", name: "Digi România", icon: "brand/digi.svg", accent: "#3b9fe8", repo: "RazvanR1/ha-digi-romania", ro: true,
     kind: { en: "Home Assistant integration", ro: "Integrare Home Assistant" },
     tag: { en: "Your Digi bills, always in sight.", ro: "Facturile Digi, mereu la vedere." },
@@ -140,6 +158,24 @@ window.PROJECTS = [
     links: [
       [{ en: "Open in Marketplace", ro: "Deschide în Marketplace" }, "https://my.home-assistant.io/redirect/hacs_repository/?owner=RazvanR1&repository=ANM-Avertizari&category=integration"],
       [{ en: "GitHub", ro: "GitHub" }, "https://github.com/RazvanR1/ANM-Avertizari"]
+    ]
+  },
+  {
+    id: "goviro", cat: "android", name: "Goviro", icon: "brand/goviro.png", accent: "#c6e32a",
+    kind: { en: "Android app", ro: "Aplicație Android" },
+    tag: { en: "Track rides, runs, walks and workouts.", ro: "Bicicletă, alergare, mers și antrenamente." },
+    desc: { en: "Goviro records your rides, runs, walks, hikes and home workouts. It connects to Home Assistant through the Goviro integration, with your account or by scanning a QR code.",
+            ro: "Goviro îți înregistrează turele cu bicicleta, alergările, plimbările, drumețiile și antrenamentele de acasă. Se leagă de Home Assistant prin integrarea Goviro, cu contul tău sau scanând un cod QR." },
+    chips: [["Bike", "Bicicletă"], ["Running", "Alergare"], ["Hiking", "Drumeție"], ["Home Assistant", "Home Assistant"]],
+    example: [
+      [["Today", "Azi"], ["Ride · 24,6 km", "Bicicletă · 24,6 km"]],
+      [["Time", "Durată"], "1 h 12 min"],
+      [["Average speed", "Viteză medie"], "20,5 km/h"],
+      [["Recording", "Înregistrare"], ["live", "în desfășurare"], "on"]
+    ],
+    links: [
+      [{ en: "Home Assistant integration", ro: "Integrarea Home Assistant" }, "https://my.home-assistant.io/redirect/hacs_repository/?owner=RazvanR1&repository=goviro-home-assistant&category=integration"],
+      [{ en: "GitHub", ro: "GitHub" }, "https://github.com/RazvanR1/goviro-home-assistant"]
     ]
   }
 ];
