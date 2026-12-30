@@ -3,19 +3,19 @@
  "projects": {
   "vatra": {
    "installs": 76,
-   "downloads": 9096,
+   "downloads": 9101,
    "stars": 41,
    "version": "2.14.0"
   },
   "heatwise": {
-   "installs": 9,
-   "downloads": 34,
+   "installs": 10,
+   "downloads": 35,
    "stars": 4,
    "version": "1.9.1"
   },
   "hidroelectrica": {
    "installs": null,
-   "downloads": 29,
+   "downloads": 30,
    "stars": 0,
    "version": "0.1.6"
   },
@@ -37,6 +37,12 @@
    "stars": 1,
    "version": "0.1.4"
   },
+  "vodafone": {
+   "installs": null,
+   "downloads": null,
+   "stars": 0,
+   "version": "0.2.1"
+  },
   "digi": {
    "installs": null,
    "downloads": 78,
@@ -44,7 +50,7 @@
    "version": "0.2.5"
   },
   "anm": {
-   "installs": null,
+   "installs": 16,
    "downloads": 40,
    "stars": 2,
    "version": "0.1.2"
