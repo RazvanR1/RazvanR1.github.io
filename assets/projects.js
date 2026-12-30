@@ -161,21 +161,17 @@ window.PROJECTS = [
     ]
   },
   {
-    id: "goviro", cat: "android", name: "Goviro", icon: "brand/goviro.png", accent: "#c6e32a",
+    id: "goviro", cat: "android", name: "Goviro", icon: "brand/goviro.png", accent: "#c6e32a", repo: "RazvanR1/goviro", version: "4.4",
     kind: { en: "Android app", ro: "Aplicație Android" },
-    tag: { en: "Track rides, runs, walks and workouts.", ro: "Bicicletă, alergare, mers și antrenamente." },
-    desc: { en: "Goviro records your rides, runs, walks, hikes and home workouts. It connects to Home Assistant through the Goviro integration, with your account or by scanning a QR code.",
-            ro: "Goviro îți înregistrează turele cu bicicleta, alergările, plimbările, drumețiile și antrenamentele de acasă. Se leagă de Home Assistant prin integrarea Goviro, cu contul tău sau scanând un cod QR." },
-    chips: [["Bike", "Bicicletă"], ["Running", "Alergare"], ["Hiking", "Drumeție"], ["Home Assistant", "Home Assistant"]],
-    example: [
-      [["Today", "Azi"], ["Ride · 24,6 km", "Bicicletă · 24,6 km"]],
-      [["Time", "Durată"], "1 h 12 min"],
-      [["Average speed", "Viteză medie"], "20,5 km/h"],
-      [["Recording", "Înregistrare"], ["live", "în desfășurare"], "on"]
-    ],
+    tag: { en: "Cycling, running and walking, with offline maps.", ro: "Bicicletă, alergare și mers, cu hărți offline." },
+    desc: { en: "An Android app for cycling, running and walking: bike lanes, routes, GPS navigation and ride recording, with maps that work without internet. In Romanian, English and Hungarian, on Android 8 or newer. It also connects to Home Assistant through the Goviro integration.",
+            ro: "Aplicație Android pentru bicicletă, alergare și mers: piste de biciclete, trasee, navigație cu GPS și înregistrarea turelor, cu hărți care merg și fără internet. În română, engleză și maghiară, pe Android 8 sau mai nou. Se leagă și de Home Assistant prin integrarea Goviro." },
+    chips: [["Offline maps", "Hărți offline"], ["GPS navigation", "Navigație GPS"], ["Bike lanes", "Piste de biciclete"], ["Home Assistant", "Home Assistant"]],
+    shot: "shots/goviro.jpg",
     links: [
-      [{ en: "Home Assistant integration", ro: "Integrarea Home Assistant" }, "https://my.home-assistant.io/redirect/hacs_repository/?owner=RazvanR1&repository=goviro-home-assistant&category=integration"],
-      [{ en: "GitHub", ro: "GitHub" }, "https://github.com/RazvanR1/goviro-home-assistant"]
+      [{ en: "Download APK (20 MB)", ro: "Descarcă APK (20 MB)" }, "https://github.com/RazvanR1/goviro/raw/main/goviro-4.4.apk"],
+      [{ en: "GitHub", ro: "GitHub" }, "https://github.com/RazvanR1/goviro"],
+      [{ en: "Home Assistant integration", ro: "Integrarea Home Assistant" }, "https://my.home-assistant.io/redirect/hacs_repository/?owner=RazvanR1&repository=goviro-home-assistant&category=integration"]
     ]
   }
 ];

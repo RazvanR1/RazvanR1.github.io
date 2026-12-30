@@ -268,7 +268,7 @@
   <div id="dlg-body"></div>
 </dialog>
 
-<script src="assets/projects.js?v=15"></script>
+<script src="assets/projects.js?v=16"></script>
 <script>
 {
   const root = document.documentElement;
@@ -385,7 +385,7 @@
         <ul class="chips">${p.chips.map(c => `<li>${L(c)}</li>`).join("")}</ul>
         <div class="dlinks">${p.links.map((l, i) => `<a class="btn sm${i === 0 ? " dark" : ""}" href="${esc(l[1])}">${L(l[0])}</a>`).join("")}</div>
         <div class="dstats" data-dstats="${p.id}">${bigStats(p.id)}</div>
-        <div class="dmeta">${ver(p)}<span>MIT</span></div>
+        <div class="dmeta">${ver(p)}${p.cat === "android" ? "" : "<span>MIT</span>"}</div>
       </div>
       <div class="dmedia">${p.shot ? `<img src="${p.shot}" alt="">` : hacard(p)}</div>`;
     if (!dlg.open) dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
