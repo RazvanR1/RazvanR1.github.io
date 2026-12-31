@@ -124,3 +124,18 @@ html[data-theme="dark"] .trio > div, html[data-theme="dark"] .cta { background: 
 .cstats .sx b { color: var(--t2); }
 html[data-theme="light"] .ibg { background: #18181b; }
 .logo img { flex-shrink: 0; } @media (max-width: 600px) { .bar-pill { gap: 10px; } .get { padding: 0 12px; } }
+
+/* Android apps, visible without a click */
+.apps-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+.ah-l { width: 100%; font: 500 11.5px "Geist Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: #3ddc84; }
+.appchip { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 14px; text-decoration: none; background: var(--p); border: 1px solid var(--line); transition: border-color .2s, transform .2s; }
+.appchip:hover { border-color: color-mix(in srgb, var(--accent) 60%, transparent); transform: translateY(-2px); }
+.appchip img { width: 38px; height: 38px; border-radius: 10px; }
+.appchip b { display: block; font-size: 14.5px; } .appchip small { display: block; font-size: 12.5px; color: var(--t2); }
+.appchip i { font-style: normal; margin-left: 8px; color: var(--t3); }
+.grp { display: flex; align-items: baseline; gap: 10px; padding: 26px 8px 12px; font-weight: 600; font-size: 15px; border-bottom: 1px solid var(--line); scroll-margin-top: 90px; }
+.grp:first-child { padding-top: 6px; }
+.grp b { font: 500 12px "Geist Mono", monospace; color: var(--t3); }
+#grp-android::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; align-self: center; }
+#grp-ha::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--flame); align-self: center; }
+.cards { border-top: 0; }

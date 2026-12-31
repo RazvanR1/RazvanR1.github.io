@@ -27,7 +27,7 @@
     document.documentElement.lang = document.documentElement.dataset.lang;
   })();
 </script>
-<link rel="stylesheet" href="assets/theme.css?v=1">
+<link rel="stylesheet" href="assets/theme.css?v=2">
 <script>document.documentElement.dataset.theme = localStorage.getItem("hub-theme") || "dark";</script>
 </head>
 <body>
@@ -61,6 +61,7 @@
           <a class="btn big" href="https://github.com/RazvanR1">GitHub</a>
         </div>
         <p class="tc-note"><span lang="en"><b data-n="ha"></b> Home Assistant integrations and <b data-n="android"></b> Android app. All free, no accounts, no subscriptions.</span><span lang="ro"><b data-n="ha"></b> integrări Home Assistant și <b data-n="android"></b> aplicație Android. Toate gratuite, fără conturi și abonamente.</span></p>
+        <div class="apps-hero" id="appsHero"><span class="ah-l"><span lang="en">Android app</span><span lang="ro">Aplicație Android</span></span></div>
       </div>
     </div>
     <div class="mock"><b class="mock-glow" aria-hidden="true"></b>
@@ -264,6 +265,23 @@
 </script>
 <script>
 document.getElementById("themebtn").addEventListener("click", () => { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = t; localStorage.setItem("hub-theme", t); });
+</script>
+<script>
+(() => { const P = window.PROJECTS || []; const cat = p => p.cat || "ha";
+  const apps = P.filter(p => cat(p) === "android");
+  document.getElementById("appsHero").insertAdjacentHTML("beforeend", apps.map(p => `<a class="appchip" href="#${p.id}" style="--accent:${p.accent}"><img src="${p.icon}" alt=""><span><b>${p.name}</b><small><span lang="en">${p.tag.en}</span><span lang="ro">${p.tag.ro}</span></small></span><i>→</i></a>`).join(""));
+  // catalog: show every project, grouped, the side menu jumps to a group
+  const cards = document.getElementById("cards");
+  const grp = (id, en, ro, n) => `<div class="grp" id="grp-${id}"><span lang="en">${en}</span><span lang="ro">${ro}</span><b>${n}</b></div>`;
+  cards.querySelectorAll(".card").forEach(c => c.hidden = false);
+  const firstHa = cards.querySelector('.card[data-cat="ha"]'), firstApp = cards.querySelector('.card[data-cat="android"]');
+  if (firstHa) firstHa.insertAdjacentHTML("beforebegin", grp("ha", "Home Assistant integrations", "Integrări Home Assistant", P.filter(p => cat(p) === "ha").length));
+  if (firstApp) firstApp.insertAdjacentHTML("beforebegin", grp("android", "Android apps", "Aplicații Android", apps.length));
+  document.getElementById("note").classList.remove("off");
+  document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (!b) return; e.stopPropagation();
+    document.querySelectorAll("[data-tab]").forEach(x => x.setAttribute("aria-selected", x === b));
+    document.getElementById("grp-" + b.dataset.tab).scrollIntoView({ behavior: "smooth", block: "start" }); }, true);
+})();
 </script>
 </body>
 </html>
