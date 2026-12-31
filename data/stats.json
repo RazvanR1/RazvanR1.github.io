@@ -56,8 +56,8 @@
    "version": "0.1.2"
   },
   "goviro": {
-   "version": "5.1",
-   "apk": "https://github.com/RazvanR1/goviro/raw/main/goviro-5.1.apk",
+   "version": "5.4",
+   "apk": "https://github.com/RazvanR1/goviro/raw/main/goviro-5.4.apk",
    "mb": 20
   }
  }
