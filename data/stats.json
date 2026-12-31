@@ -54,6 +54,11 @@
    "downloads": 42,
    "stars": 2,
    "version": "0.1.2"
+  },
+  "goviro": {
+   "version": "5.1",
+   "apk": "https://github.com/RazvanR1/goviro/raw/main/goviro-5.1.apk",
+   "mb": 20
   }
  }
 }
