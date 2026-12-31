@@ -11,10 +11,10 @@ window.PROJECTS = [
     desc: { en: "Learns what is normal for your house, turns habits into automations after you approve them, tells you when something is unusual and shows what every device really costs. Local AI agents look at the harder questions.",
             ro: "Învață ce e normal în casa ta, transformă obiceiurile în automatizări după ce le aprobi, îți spune când ceva e neobișnuit și arată cât costă de fapt fiecare dispozitiv. Agenți AI locali se uită la întrebările mai grele." },
     chips: [["Habits → automations", "Obiceiuri → automatizări"], ["Unusual-activity alerts", "Alerte la neobișnuit"], ["Real costs", "Costuri reale"], ["Local AI", "AI local"]],
-    shot: "https://razvanr1.github.io/Vatra/screenshots/home.png",
+    shot: "/Vatra/screenshots/home.png",
     links: [
-      [{ en: "Website", ro: "Site" }, "https://razvanr1.github.io/Vatra/"],
-      [{ en: "Demo", ro: "Demo" }, "https://razvanr1.github.io/Vatra/demo.html"],
+      [{ en: "Website", ro: "Site" }, "/Vatra/"],
+      [{ en: "Demo", ro: "Demo" }, "/Vatra/demo.html"],
       [{ en: "Add to Home Assistant", ro: "Adaugă în Home Assistant" }, "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FRazvanR1%2FVatra"],
       [{ en: "GitHub", ro: "GitHub" }, "https://github.com/RazvanR1/Vatra"]
     ]
@@ -26,10 +26,10 @@ window.PROJECTS = [
     desc: { en: "Runs the boiler, radiator valves and air conditioners as one system. On a mild day the ACs heat and the boiler rests; when it gets cold, or gas is cheaper, the boiler takes over. A thermal model per room keeps it warm on time.",
             ro: "Conduce centrala, capetele termostatice și aerele condiționate ca pe un singur sistem. Când e blând afară încălzesc aerele și centrala se odihnește; când se răcește sau gazul e mai ieftin, preia centrala. Un model termic pe cameră face cald la timp." },
     chips: [["Hybrid heating", "Încălzire hibridă"], ["Thermal model per room", "Model termic pe cameră"], ["Any thermostat or AC", "Orice termostat sau AC"], ["Marketplace", "Marketplace"]],
-    shot: "https://razvanr1.github.io/HeatWise/screenshots/panel.png",
+    shot: "/HeatWise/screenshots/panel.png",
     links: [
-      [{ en: "Website", ro: "Site" }, "https://razvanr1.github.io/HeatWise/"],
-      [{ en: "Demo", ro: "Demo" }, "https://razvanr1.github.io/HeatWise/demo.html"],
+      [{ en: "Website", ro: "Site" }, "/HeatWise/"],
+      [{ en: "Demo", ro: "Demo" }, "/HeatWise/demo.html"],
       [{ en: "Open in Marketplace", ro: "Deschide în Marketplace" }, "https://my.home-assistant.io/redirect/hacs_repository/?owner=RazvanR1&repository=HeatWise&category=integration"],
       [{ en: "GitHub", ro: "GitHub" }, "https://github.com/RazvanR1/HeatWise"]
     ]
@@ -169,7 +169,7 @@ window.PROJECTS = [
     chips: [["Offline maps", "Hărți offline"], ["GPS navigation", "Navigație GPS"], ["Bike lanes", "Piste de biciclete"], ["Home Assistant", "Home Assistant"]],
     shot: "shots/goviro.jpg",
     links: [
-      [{ en: "Website", ro: "Site" }, "https://razvanr1.github.io/goviro/"],
+      [{ en: "Website", ro: "Site" }, "/goviro/"],
       [{ en: "Download APK (20 MB)", ro: "Descarcă APK (20 MB)" }, "https://github.com/RazvanR1/goviro/raw/main/goviro-5.1.apk"],
       [{ en: "GitHub", ro: "GitHub" }, "https://github.com/RazvanR1/goviro"],
       [{ en: "Home Assistant integration", ro: "Integrarea Home Assistant" }, "https://my.home-assistant.io/redirect/hacs_repository/?owner=RazvanR1&repository=goviro-home-assistant&category=integration"]
