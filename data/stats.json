@@ -4,19 +4,19 @@
   "vatra": {
    "installs": 76,
    "downloads": 9120,
-   "stars": 41,
+   "stars": 43,
    "version": "2.14.0"
   },
   "heatwise": {
    "installs": 11,
-   "downloads": 40,
+   "downloads": 43,
    "stars": 4,
    "version": "1.9.1"
   },
   "hidroelectrica": {
    "installs": null,
-   "downloads": 32,
-   "stars": 0,
+   "downloads": 35,
+   "stars": 1,
    "version": "0.1.6"
   },
   "electrica": {
@@ -27,13 +27,13 @@
   },
   "myline": {
    "installs": null,
-   "downloads": 21,
+   "downloads": 22,
    "stars": 0,
    "version": "0.1.8"
   },
   "orange": {
    "installs": null,
-   "downloads": 10,
+   "downloads": 11,
    "stars": 1,
    "version": "0.1.4"
   },
@@ -45,14 +45,14 @@
   },
   "digi": {
    "installs": null,
-   "downloads": 80,
+   "downloads": 81,
    "stars": 0,
    "version": "0.2.5"
   },
   "anm": {
    "installs": 16,
-   "downloads": 46,
-   "stars": 2,
+   "downloads": 51,
+   "stars": 3,
    "version": "0.1.2"
   },
   "goviro": {
