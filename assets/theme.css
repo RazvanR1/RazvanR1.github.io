@@ -158,3 +158,13 @@ html[data-theme="light"] .ibg { background: #18181b; }
 }
 @media (min-width: 2300px) { html { zoom: 1.05; } .wrap, .bar-pill { max-width: 1960px; } }
 @media (min-width: 2900px) { html { zoom: 1.2; } .wrap, .bar-pill { max-width: 2000px; } }
+
+/* working dashboard tabs */
+.mtabs { display: flex; gap: 2px; }
+button.mt { border: 0; background: none; font: inherit; font-size: 14px; cursor: pointer; transition: background .2s, color .2s; }
+button.mt:hover { color: var(--fg); }
+button.mt:focus-visible { outline: 2px solid var(--flame); outline-offset: 1px; }
+.mc[hidden] { display: none !important; }
+.mock-grid { align-content: start; }
+@media (max-width: 900px) { .mock-bar .mt:not(.on) { display: inline-block; } .mock-bar { overflow-x: auto; } .mock-bar .mono { display: none; } .mtabs { flex-shrink: 0; } .mock-grid.filtered .mc:nth-child(n+4) { display: block; } }
+.mock-grid { transition: height .3s ease; overflow: hidden; }
