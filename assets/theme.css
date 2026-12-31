@@ -153,8 +153,8 @@ html[data-theme="light"] .ibg { background: #18181b; }
 }
 @media (min-width: 1900px) {
   .wrap, .bar-pill { max-width: 1680px; }
-  .tc h1 { font-size: 60px; }
+  .tc h1 { font-size: 54px; }
   .tc .sub { font-size: 19px; max-width: 720px; }
 }
-@media (min-width: 2300px) { html { zoom: 1.2; } .wrap, .bar-pill { max-width: 1720px; } }
-@media (min-width: 2900px) { html { zoom: 1.4; } }
+@media (min-width: 2300px) { html { zoom: 1.05; } .wrap, .bar-pill { max-width: 1960px; } }
+@media (min-width: 2900px) { html { zoom: 1.2; } .wrap, .bar-pill { max-width: 2000px; } }
