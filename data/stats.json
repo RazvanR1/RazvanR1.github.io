@@ -3,19 +3,19 @@
  "projects": {
   "vatra": {
    "installs": 76,
-   "downloads": 9111,
+   "downloads": 9120,
    "stars": 41,
    "version": "2.14.0"
   },
   "heatwise": {
-   "installs": 10,
-   "downloads": 37,
+   "installs": 11,
+   "downloads": 40,
    "stars": 4,
    "version": "1.9.1"
   },
   "hidroelectrica": {
    "installs": null,
-   "downloads": 30,
+   "downloads": 32,
    "stars": 0,
    "version": "0.1.6"
   },
@@ -27,13 +27,13 @@
   },
   "myline": {
    "installs": null,
-   "downloads": 20,
+   "downloads": 21,
    "stars": 0,
    "version": "0.1.8"
   },
   "orange": {
    "installs": null,
-   "downloads": 9,
+   "downloads": 10,
    "stars": 1,
    "version": "0.1.4"
   },
@@ -45,19 +45,19 @@
   },
   "digi": {
    "installs": null,
-   "downloads": 78,
+   "downloads": 80,
    "stars": 0,
    "version": "0.2.5"
   },
   "anm": {
    "installs": 16,
-   "downloads": 42,
+   "downloads": 46,
    "stars": 2,
    "version": "0.1.2"
   },
   "goviro": {
-   "version": "5.4",
-   "apk": "https://github.com/RazvanR1/goviro/raw/main/goviro-5.4.apk",
+   "version": "5.6",
+   "apk": "https://github.com/RazvanR1/goviro/raw/main/goviro-5.6.apk",
    "mb": 20
   }
  }
