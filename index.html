@@ -269,7 +269,7 @@
   <div id="dlg-body"></div>
 </dialog>
 
-<script src="assets/projects.js?v=16"></script>
+<script src="assets/projects.js?v=17"></script>
 <script>
 {
   const root = document.documentElement;
@@ -384,7 +384,7 @@
         <p class="dtag">${L(p.tag)}</p>
         <p class="ddesc">${L(p.desc)}</p>
         <ul class="chips">${p.chips.map(c => `<li>${L(c)}</li>`).join("")}</ul>
-        <div class="dlinks">${p.links.map((l, i) => `<a class="btn sm${i === 0 ? " dark" : ""}" href="${esc(l[1])}">${L(l[0])}</a>`).join("")}</div>
+        <div class="dlinks">${p.links.map((l, i) => `<a class="btn sm${i === 0 ? " dark" : ""}" href="${esc(/\.apk$/.test(l[1]) && (STATS[p.id] || {}).apk || l[1])}">${L(l[0])}</a>`).join("")}</div>
         <div class="dstats" data-dstats="${p.id}">${bigStats(p.id)}</div>
         <div class="dmeta">${ver(p)}${p.cat === "android" ? "" : "<span>MIT</span>"}</div>
       </div>

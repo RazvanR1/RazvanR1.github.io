@@ -31,6 +31,7 @@ PROJECTS = {
 # projects that are installed as Docker images: GitHub shows their downloads only on the package page
 IMAGES = {"vatra": ["RazvanR1/Vatra/pkgs/container/amd64-vatra", "RazvanR1/Vatra/pkgs/container/aarch64-vatra"]}
 # where the version lives when a repo has no GitHub release yet
+APPS = {"goviro": "RazvanR1/goviro"}
 VERSION_FILE = {"vatra": "ha_home_brain/config.yaml"}
 OUT = Path(__file__).resolve().parents[2] / "data" / "stats.json"
 TOKEN = os.environ.get("GH_TOKEN")
@@ -114,6 +115,14 @@ def main():
             "stars": info.get("stargazers_count", prev.get("stars")),
             "version": safe(lambda: version(pid, repo, key, kind), prev.get("version")),
         }
+        print(pid, out["projects"][pid])
+    # Android apps publish their APK in the repo; versiune.json names the current file
+    for pid, repo in APPS.items():
+        prev = old.get("projects", {}).get(pid, {})
+        def app():
+            v = json.loads(urllib.request.urlopen(f"https://raw.githubusercontent.com/{repo}/HEAD/versiune.json", timeout=60).read().decode())
+            return {"version": v["nume"], "apk": f"https://github.com/{repo}/raw/main/{v['fisier']}", "mb": v.get("mb")}
+        out["projects"][pid] = safe(app, prev)
         print(pid, out["projects"][pid])
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=1) + "\n")

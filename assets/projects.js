@@ -161,7 +161,7 @@ window.PROJECTS = [
     ]
   },
   {
-    id: "goviro", cat: "android", name: "Goviro", icon: "brand/goviro.png", accent: "#c6e32a", repo: "RazvanR1/goviro", version: "4.4",
+    id: "goviro", cat: "android", name: "Goviro", icon: "brand/goviro.png", accent: "#c6e32a", repo: "RazvanR1/goviro", version: "5.1",
     kind: { en: "Android app", ro: "Aplicație Android" },
     tag: { en: "Cycling, running and walking, with offline maps.", ro: "Bicicletă, alergare și mers, cu hărți offline." },
     desc: { en: "An Android app for cycling, running and walking: bike lanes, routes, GPS navigation and ride recording, with maps that work without internet. In Romanian, English and Hungarian, on Android 8 or newer. It also connects to Home Assistant through the Goviro integration.",
@@ -169,7 +169,8 @@ window.PROJECTS = [
     chips: [["Offline maps", "Hărți offline"], ["GPS navigation", "Navigație GPS"], ["Bike lanes", "Piste de biciclete"], ["Home Assistant", "Home Assistant"]],
     shot: "shots/goviro.jpg",
     links: [
-      [{ en: "Download APK (20 MB)", ro: "Descarcă APK (20 MB)" }, "https://github.com/RazvanR1/goviro/raw/main/goviro-4.4.apk"],
+      [{ en: "Website", ro: "Site" }, "https://razvanr1.github.io/goviro/"],
+      [{ en: "Download APK (20 MB)", ro: "Descarcă APK (20 MB)" }, "https://github.com/RazvanR1/goviro/raw/main/goviro-5.1.apk"],
       [{ en: "GitHub", ro: "GitHub" }, "https://github.com/RazvanR1/goviro"],
       [{ en: "Home Assistant integration", ro: "Integrarea Home Assistant" }, "https://my.home-assistant.io/redirect/hacs_repository/?owner=RazvanR1&repository=goviro-home-assistant&category=integration"]
     ]
