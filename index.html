@@ -53,7 +53,7 @@
       <div>
         <span class="badge"><i></i><span lang="en">Independent project, open source on GitHub</span><span lang="ro">Proiect independent, cu cod public pe GitHub</span></span>
         <h1><span lang="en">Home Assistant integrations<br><em>and Android apps, free.</em></span><span lang="ro">Integrări Home Assistant<br><em>și aplicații Android, gratuit.</em></span></h1>
-        <p class="sub"><span lang="en">Bills, meters, plans and weather alerts from your providers' accounts become sensors in Home Assistant. Plus apps I build for the phone.</span><span lang="ro">Facturile, indexul, abonamentele și avertizările meteo din conturile tale devin senzori în Home Assistant. Plus aplicații pe care le fac pentru telefon.</span></p>
+        <p class="sub"><span lang="en">Bills, meters, plans, road vignettes and weather alerts from your providers' accounts become sensors in Home Assistant. Plus apps I build for the phone.</span><span lang="ro">Facturile, indexul, abonamentele, rovinieta și avertizările meteo din conturile tale devin senzori în Home Assistant. Plus aplicații pe care le fac pentru telefon.</span></p>
       </div>
       <div class="tc-side">
         <div class="tc-btns">
@@ -65,7 +65,7 @@
       </div>
     </div>
     <div class="mock"><b class="mock-glow" aria-hidden="true"></b>
-      <div class="mock-bar"><span class="chev">›</span><b><span lang="en">Home</span><span lang="ro">Acasă</span></b><span class="mtabs" role="tablist" aria-label="Dashboard"><button type="button" role="tab" class="mt on" aria-selected="true" data-mt="all"><span lang="en">Overview</span><span lang="ro">Prezentare</span></button><button type="button" role="tab" class="mt" aria-selected="false" data-mt="energy"><span lang="en">Energy</span><span lang="ro">Energie</span></button><button type="button" role="tab" class="mt" aria-selected="false" data-mt="phone"><span lang="en">Phone</span><span lang="ro">Telefon</span></button><button type="button" role="tab" class="mt" aria-selected="false" data-mt="weather"><span lang="en">Weather</span><span lang="ro">Vreme</span></button></span><span class="mono"><i class="live"></i>Home Assistant</span></div>
+      <div class="mock-bar"><span class="chev">›</span><b><span lang="en">Home</span><span lang="ro">Acasă</span></b><span class="mtabs" role="tablist" aria-label="Dashboard"><button type="button" role="tab" class="mt on" aria-selected="true" data-mt="all"><span lang="en">Overview</span><span lang="ro">Prezentare</span></button><button type="button" role="tab" class="mt" aria-selected="false" data-mt="energy"><span lang="en">Energy</span><span lang="ro">Energie</span></button><button type="button" role="tab" class="mt" aria-selected="false" data-mt="phone"><span lang="en">Phone</span><span lang="ro">Telefon</span></button><button type="button" role="tab" class="mt" aria-selected="false" data-mt="car"><span lang="en">Cars</span><span lang="ro">Mașini</span></button><button type="button" role="tab" class="mt" aria-selected="false" data-mt="weather"><span lang="en">Weather</span><span lang="ro">Vreme</span></button></span><span class="mono"><i class="live"></i>Home Assistant</span></div>
       <div class="mock-grid" id="mock"></div>
     </div>
   </div>
@@ -125,7 +125,7 @@
   <div id="dlg-body"></div>
 </dialog>
 
-<script src="assets/projects.js?v=18"></script>
+<script src="assets/projects.js?v=19"></script>
 <script>
 {
   const root = document.documentElement;
@@ -264,7 +264,7 @@
     vatra: [[["Habits found", "Obiceiuri găsite"], "4"], [["Waiting for your OK", "Așteaptă acordul tău"], ["2 automations", "2 automatizări"], "on"], [["Unusual today", "Neobișnuit azi"], ["nothing", "nimic"], "ok"], [["Most expensive device", "Cel mai scump aparat"], ["Boiler · 3,10 lei", "Boiler · 3,10 lei"]]],
     heatwise: [[["Heating now with", "Încălzește acum cu"], ["Air conditioners", "Aerele condiționate"], "on"], [["Gas boiler", "Centrala pe gaz"], ["resting", "în repaus"]], [["Living room", "Sufragerie"], "21,4 °C"], [["Saved this month", "Economisit luna asta"], "86 lei"]]
   };
-  const GROUP = { vatra: "home", heatwise: "energy", hidroelectrica: "energy", electrica: "energy", myline: "energy", orange: "phone", vodafone: "phone", digi: "phone", anm: "weather" };
+  const GROUP = { vatra: "home", heatwise: "energy", hidroelectrica: "energy", electrica: "energy", myline: "energy", orange: "phone", vodafone: "phone", digi: "phone", rovinieta: "car", anm: "weather" };
   const rows = p => p.example || EXTRA[p.id];
   const grid = document.getElementById("mock");
   grid.innerHTML = P.filter(rows).map(p => `<a class="mc" href="#${p.id}" data-g="${GROUP[p.id] || "home"}" style="--accent:${p.accent}"><div class="mc-h"><img class="${p.iconBg ? "ibg" : ""}" src="${p.icon}" alt="">${p.name}</div>${rows(p).map(r => `<div class="mc-r"><span>${L(r[0])}</span><b class="${r[2] || ""}">${L(r[1])}</b></div>`).join("")}</a>`).join("") + `<a class="mc ghost" data-g="all" href="https://github.com/RazvanR1"><span><b>+</b><span lang="en">More on the way</span><span lang="ro">Urmează și altele</span></span></a>`;

@@ -125,6 +125,24 @@ window.PROJECTS = [
     ]
   },
   {
+    id: "rovinieta", name: "Rovinieta RO", icon: "brand/rovinieta.png", accent: "#1f7a5c", repo: "RazvanR1/rovinieta-ro", version: "0.1.0", ro: true,
+    kind: { en: "Home Assistant integration", ro: "Integrare Home Assistant" },
+    tag: { en: "Road vignettes, never expired.", ro: "Rovinieta, niciodată expirată." },
+    desc: { en: "Tracks the Romanian rovinieta from your CNAIR eToll account, plus vignettes for Hungary, Bulgaria, Austria, Slovenia, Slovakia, Czechia and Switzerland entered by hand. For every car and country: valid until, days left and a renew warning 30 days ahead. Read only, it never buys or pays anything. Unofficial, not affiliated with CNAIR.",
+            ro: "Urmărește rovinieta din contul CNAIR eToll și vinietele din Ungaria, Bulgaria, Austria, Slovenia, Slovacia, Cehia și Elveția introduse de mână. Pentru fiecare mașină și țară: valabilă până la, zile rămase și avertizare de reînnoire cu 30 de zile înainte. Doar citește date, nu cumpără și nu plătește nimic. Neoficială, fără legătură cu CNAIR." },
+    chips: [["CNAIR eToll", "CNAIR eToll"], ["8 countries", "8 țări"], ["Renew reminder", "Avertizare de reînnoire"]],
+    example: [
+      [["Car", "Mașină"], "B 123 ABC"],
+      [["Valid until", "Valabilă până la"], ["May 31, 2027", "31.05.2027"]],
+      [["Days left", "Zile rămase"], ["150 days", "150 zile"]],
+      [["To renew", "De reînnoit"], ["no", "nu"], "ok"]
+    ],
+    links: [
+      [{ en: "Open in Marketplace", ro: "Deschide în Marketplace" }, "https://my.home-assistant.io/redirect/hacs_repository/?owner=RazvanR1&repository=rovinieta-ro&category=integration"],
+      [{ en: "GitHub", ro: "GitHub" }, "https://github.com/RazvanR1/rovinieta-ro"]
+    ]
+  },
+  {
     id: "digi", name: "Digi România", icon: "brand/digi.svg", accent: "#3b9fe8", repo: "RazvanR1/ha-digi-romania", ro: true,
     kind: { en: "Home Assistant integration", ro: "Integrare Home Assistant" },
     tag: { en: "Your Digi bills, always in sight.", ro: "Facturile Digi, mereu la vedere." },
